@@ -1,7 +1,8 @@
 import csv
+import html
 import json
-import os
 import re
+import shutil
 import unicodedata
 from pathlib import Path
 
@@ -17,6 +18,21 @@ def slugify(text: str) -> str:
     return text or "san-pham"
 
 
+def cld_url(url: str, width: int = 720) -> str:
+    if not url or "cloudinary.com" not in url or "/upload/" not in url:
+        return url
+    return url.replace("/upload/", f"/upload/w_{width},c_fill,q_auto,f_auto/", 1)
+
+
+def safe_json(obj) -> str:
+    return (
+        json.dumps(obj, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
 def load_json(name: str, default):
     path = ROOT / name
     if not path.exists():
@@ -25,12 +41,15 @@ def load_json(name: str, default):
         return json.load(f)
 
 
-def first_image(prod: dict, fallback: str) -> str:
+def all_images(prod: dict) -> list[str]:
+    imgs = []
+    seen = set()
     for c in prod.get("colors", []):
-        imgs = c.get("images") or []
-        if imgs:
-            return imgs[0]
-    return fallback
+        for src in (c.get("images") or []):
+            if src and src not in seen:
+                seen.add(src)
+                imgs.append(src)
+    return imgs
 
 
 def main():
@@ -41,16 +60,16 @@ def main():
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
 
     site_url = settings.get("shop", {}).get("website", "https://mumbigsize.com").rstrip("/")
-    fb_pixel_id = settings.get("shop", {}).get("fbPixelId", "")
+    fb_pixel_id = str(settings.get("shop", {}).get("fbPixelId", "")).strip()
 
-    # Đảm bảo không bao giờ lộ telegram ra frontend
+    # Đảm bảo không bao giờ lộ cấu hình Telegram ra HTML public
     settings.pop("telegram", None)
 
     OUT_DIR.mkdir(exist_ok=True)
     sitemap_urls = [f"{site_url}/"]
     feed_rows = []
-
     used_slugs = set()
+
     for p in products:
         if p.get("status") == "off":
             continue
@@ -62,20 +81,24 @@ def main():
         used_slugs.add(slug)
 
         canonical = f"{site_url}/p/{slug}/"
-        og_img = first_image(p, f"{site_url}/og-image.jpg")
+        imgs = all_images(p)
+        og_img = imgs[0] if imgs else f"{site_url}/og-image.jpg"
+        preload_img = cld_url(og_img, 720)
+        extra_imgs = imgs[1:11]
+
         price_vnd = int(round(float(p.get("price", 0)) * 1000))
         old_vnd = int(round(float(p.get("old", 0)) * 1000))
         title = f"{p.get('name', 'Sản phẩm')} | Mũm Big Size"
         desc_clean = re.sub(r"\s+", " ", (p.get("desc") or "").strip())
         meta_desc = (desc_clean[:155] + "...") if len(desc_clean) > 155 else (
-            desc_clean or f"{p.get('name')} size L-7XL cho nàng 50-130kg. Free ship đơn 500K, đổi size 7 ngày."
+            desc_clean or f"{p.get('name')} size S-7XL cho nàng 40-130kg. Freeship từ 2 SP, đổi size 7 ngày."
         )
 
         json_ld = {
             "@context": "https://schema.org",
             "@type": "Product",
             "name": p.get("name"),
-            "image": [og_img],
+            "image": imgs[:5] or [og_img],
             "description": meta_desc,
             "sku": str(p.get("id")),
             "brand": {"@type": "Brand", "name": "Mũm Big Size"},
@@ -88,26 +111,31 @@ def main():
             },
         }
 
-        html = (
-            template.replace("{{META_TITLE}}", title.replace('"', "&quot;"))
-            .replace("{{META_DESC}}", meta_desc.replace('"', "&quot;"))
-            .replace("{{CANONICAL_URL}}", canonical)
-            .replace("{{OG_IMAGE}}", og_img)
-            .replace("{{FB_PIXEL_ID}}", str(fb_pixel_id))
-            .replace("{{JSON_LD}}", json.dumps(json_ld, ensure_ascii=False))
-            .replace("{{PRODUCT_JSON}}", json.dumps(p, ensure_ascii=False))
-            .replace("{{SETTINGS_JSON}}", json.dumps(settings, ensure_ascii=False))
-            .replace("{{VOUCHERS_JSON}}", json.dumps(vouchers, ensure_ascii=False))
-            .replace("{{VIP_JSON}}", json.dumps(vip_phones, ensure_ascii=False))
+        page_html = (
+            template.replace("{{META_TITLE}}", html.escape(title, quote=True))
+            .replace("{{META_DESC}}", html.escape(meta_desc, quote=True))
+            .replace("{{CANONICAL_URL}}", html.escape(canonical, quote=True))
+            .replace("{{OG_IMAGE}}", html.escape(og_img, quote=True))
+            .replace("{{PRELOAD_IMAGE}}", html.escape(preload_img, quote=True))
+            .replace("{{FB_PIXEL_ID}}", html.escape(fb_pixel_id, quote=True))
+            .replace("{{JSON_LD}}", safe_json(json_ld))
+            .replace("{{PRODUCT_JSON}}", safe_json(p))
+            .replace("{{SETTINGS_JSON}}", safe_json(settings))
+            .replace("{{VOUCHERS_JSON}}", safe_json(vouchers))
+            .replace("{{VIP_JSON}}", safe_json(vip_phones))
         )
 
         prod_dir = OUT_DIR / slug
         prod_dir.mkdir(parents=True, exist_ok=True)
-        (prod_dir / "index.html").write_text(html, encoding="utf-8")
+        (prod_dir / "index.html").write_text(page_html, encoding="utf-8")
+
+        color_samples = [f"?color={slugify(c.get('name', ''))}" for c in (p.get("colors") or []) if c.get("name")]
+        print(f"[OK] {canonical}  |  color params: {', '.join(color_samples)}")
 
         sitemap_urls.append(canonical)
         feed_rows.append({
             "id": str(p.get("id")),
+            "item_group_id": str(p.get("id")),
             "title": p.get("name", ""),
             "description": meta_desc,
             "availability": "in stock",
@@ -116,23 +144,32 @@ def main():
             "sale_price": f"{price_vnd} VND" if old_vnd > price_vnd else "",
             "link": canonical,
             "image_link": og_img,
+            "additional_image_link": ",".join(extra_imgs),
             "brand": "Mũm Big Size",
+            "google_product_category": "Apparel & Accessories > Clothing",
         })
+
+    # Dọn các thư mục cũ trong p/ của sản phẩm đã ẩn hoặc đổi tên
+    for child in OUT_DIR.iterdir():
+        if child.is_dir() and child.name not in used_slugs:
+            shutil.rmtree(child)
+            print(f"[REMOVED STALE] p/{child.name}/")
 
     # Xuất feed.csv chuẩn Meta Catalog
     with open(ROOT / "feed.csv", "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(
             f,
             fieldnames=[
-                "id", "title", "description", "availability", "condition",
-                "price", "sale_price", "link", "image_link", "brand",
+                "id", "item_group_id", "title", "description", "availability",
+                "condition", "price", "sale_price", "link", "image_link",
+                "additional_image_link", "brand", "google_product_category",
             ],
         )
         writer.writeheader()
         writer.writerows(feed_rows)
 
     # Xuất sitemap.xml
-    sm_items = "\n".join(f"  <url><loc>{u}</loc></url>" for u in sitemap_urls)
+    sm_items = "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in sitemap_urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_items}\n</urlset>\n',
         encoding="utf-8",
