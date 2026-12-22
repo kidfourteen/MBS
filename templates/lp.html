@@ -568,7 +568,7 @@ const SETTINGS = {{SETTINGS_JSON}};
 const VOUCHERS = {{VOUCHERS_JSON}};
 const VIP_PHONES = {{VIP_JSON}};
 
-// Bật/tắt nút Messenger & Zalo qua settings.json (shop.showChatButtons: true) hoặc đổi false -> true ở đây
+// Bật/tắt nút Messenger & Zalo qua settings.json (shop.showChatButtons: true)
 const SHOW_CHAT_BUTTONS = !!(SETTINGS.shop && SETTINGS.shop.showChatButtons);
 const FORM_DRAFT_KEY = 'mbs_lp_form_draft';
 
@@ -1322,9 +1322,22 @@ function normPhone(p){
   else if(p.startsWith('84') && p.length===11) p = '0' + p.slice(2);
   return p;
 }
-function checkVip(){
+async function sha256Hex(str){
+  if(!window.crypto || !crypto.subtle) return '';
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function checkVip(){
   const p = normPhone(document.getElementById('f-phone').value);
-  isVip = p.length >= 9 && VIP_PHONES.some(v => normPhone(v) === p);
+  if(p.length < 9 || !VIP_PHONES.length){
+    isVip = false;
+  } else {
+    const h = await sha256Hex(p);
+    isVip = VIP_PHONES.some(v => {
+      const s = String(v || '').trim().toLowerCase();
+      return (h && s === h) || normPhone(s) === p;
+    });
+  }
   document.getElementById('vip-pill').style.display = isVip ? 'inline-flex' : 'none';
   updateSummary();
 }
@@ -1567,7 +1580,7 @@ function init(){
   document.getElementById('p-rating').textContent = rating.toFixed(1);
   document.getElementById('rv-big').textContent = rating.toFixed(1);
   document.getElementById('p-sold').textContent = 'Đã bán ' + (PRODUCT.sold || 0).toLocaleString('vi-VN');
-  document.getElementById('p-desc').textContent = PRODUCT.desc || 'Thiết kế riêng cho nàng bigsize 50–130kg, form chuẩn che khuyết điểm, chất vải mềm đẹp thoải mái cả ngày.';
+  document.getElementById('p-desc').textContent = PRODUCT.desc || 'Thiết kế riêng cho nàng bigsize 40–130kg, form chuẩn che khuyết điểm, chất vải mềm đẹp thoải mái cả ngày.';
 
   document.getElementById('f-city').innerHTML = '<option value="">-- Chọn tỉnh / thành phố --</option>' +
     PROVINCES.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
