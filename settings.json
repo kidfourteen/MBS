@@ -5,12 +5,13 @@
     "fb": "https://www.facebook.com/mumbigsize.com/",
     "fbPageId": "226224323910922",
     "fbPixelId": "26769352792742346",
-    "fbCatalogEnabled": true
+    "fbCatalogEnabled": false,
+    "showChatButtons": false
   },
   "shopInfo": {
     "name": "Mũm Big Size",
     "phone": "0868488884",
-    "address": "mumbigsize.com",
+    "address": "TP. Hồ Chí Minh",
     "shipFee": 30000,
     "freeFrom": 500000,
     "prepayDiscount": 30000
