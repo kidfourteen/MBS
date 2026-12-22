@@ -295,6 +295,8 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .qr-dl{flex:1;padding:10px;border:1.5px solid var(--pk);background:#fff;color:var(--pk-d);border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer}
 .qr-confirm-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(233,30,140,.3)}
 .qr-confirm-btn:disabled{opacity:.6;cursor:not-allowed}
+.qr-support{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.qr-support a{color:var(--zl);font-weight:700;text-decoration:underline}
 
 #toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%);background:rgba(31,31,36,.95);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:24px;z-index:900;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
@@ -466,7 +468,7 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
     <div style="margin-top:12px">
       <div class="sub-head" style="margin-bottom:6px">🎟 Mã giảm giá</div>
       <div class="v-row">
-        <input id="f-voucher" placeholder="Nhập mã giảm giá (nếu có)">
+        <input id="f-voucher" placeholder="Nhập mã giảm giá (nếu có)" onkeydown="if(event.key==='Enter')applyVoucher()">
         <button type="button" onclick="applyVoucher()">Áp dụng</button>
       </div>
       <div class="v-msg" id="v-msg"></div>
@@ -527,12 +529,12 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
   </div>
 </div>
 
-<!-- Modal VietQR (xác nhận thủ công như bản cũ) -->
+<!-- Modal VietQR (xác nhận thủ công) -->
 <div class="modal-bg" id="qr-modal" onclick="if(event.target===this)closeQrModal()">
   <div class="modal">
     <div class="modal-head">
       <h3>🏦 Quét mã VietQR thanh toán</h3>
-      <button class="modal-x" onclick="closeQrModal()">×</button>
+      <button class="modal-x" onclick="closeQrModal()" aria-label="Đóng">×</button>
     </div>
     <div class="modal-body">
       <img class="qr-img" id="qr-img" alt="Mã VietQR thanh toán">
@@ -543,6 +545,7 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
         <button type="button" class="qr-dl" onclick="copyText(curOrderCode,'Đã copy nội dung CK!')">📋 Copy nội dung</button>
       </div>
       <button type="button" class="qr-confirm-btn" id="qr-confirm-btn" onclick="confirmBankTransfer()">✓ TÔI ĐÃ CHUYỂN KHOẢN</button>
+      <div class="qr-support" id="qr-support"></div>
     </div>
   </div>
 </div>
@@ -565,8 +568,9 @@ const SETTINGS = {{SETTINGS_JSON}};
 const VOUCHERS = {{VOUCHERS_JSON}};
 const VIP_PHONES = {{VIP_JSON}};
 
-// Đổi thành true khi muốn bật lại nút Messenger & Zalo sau này
-const SHOW_CHAT_BUTTONS = false;
+// Bật/tắt nút Messenger & Zalo qua settings.json (shop.showChatButtons: true) hoặc đổi false -> true ở đây
+const SHOW_CHAT_BUTTONS = !!(SETTINGS.shop && SETTINGS.shop.showChatButtons);
+const FORM_DRAFT_KEY = 'mbs_lp_form_draft';
 
 const SIZE_TABLE = {
   'S':{w:'40–48kg',b:'78–84cm',e:'62–68cm',m:'84–90cm'},
@@ -706,6 +710,38 @@ function copyText(txt, msg){
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(()=>toast(msg||'Đã sao chép!')).catch(()=>toast(txt));
   } else { toast('Nội dung: ' + txt); }
+}
+
+/* ══ Lưu nháp thông tin nhận hàng ══ */
+function saveFormDraft(){
+  try{
+    const data = {
+      name: document.getElementById('f-name').value || '',
+      phone: document.getElementById('f-phone').value || '',
+      city: document.getElementById('f-city').value || '',
+      addr: document.getElementById('f-addr').value || '',
+      note: document.getElementById('f-note').value || '',
+      ts: Date.now()
+    };
+    localStorage.setItem(FORM_DRAFT_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+function loadFormDraft(){
+  try{
+    const raw = localStorage.getItem(FORM_DRAFT_KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    if(!data || (data.ts && Date.now() - data.ts > 7 * 24 * 60 * 60 * 1000)) return;
+    if(data.name) document.getElementById('f-name').value = data.name;
+    if(data.phone) document.getElementById('f-phone').value = data.phone;
+    if(data.city) document.getElementById('f-city').value = data.city;
+    if(data.addr) document.getElementById('f-addr').value = data.addr;
+    if(data.note){
+      document.getElementById('f-note').value = data.note;
+      toggleNote();
+    }
+    if(data.phone) checkVip();
+  }catch(e){}
 }
 
 /* ══ UTM & fbclid ══ */
@@ -993,6 +1029,24 @@ function addCurrentTopToCart(){
   toast(`✓ Đã thêm ${getColorName(selColorIdx)} · ${selSize} (x${addedQty})` + (c.ship === 0 ? ' · Freeship!' : ''));
 }
 function goToOrderForm(){
+  if (cartItems.length === 0) {
+    ensureCartInitialized();
+    topQty = 1;
+    document.getElementById('top-qty').textContent = 1;
+    document.getElementById('top-qty-minus').disabled = true;
+    renderAllOrderUI();
+  } else {
+    const exists = cartItems.some(it => it.colorIdx === selColorIdx && it.size === selSize);
+    if (!exists) {
+      addOrMergeCartItem(selColorIdx, selSize, topQty);
+      topQty = 1;
+      document.getElementById('top-qty').textContent = 1;
+      document.getElementById('top-qty-minus').disabled = true;
+      renderAllOrderUI();
+      const c = calcOrder();
+      toast(`✓ Đã thêm ${getColorName(selColorIdx)} · ${selSize} vào đơn` + (c.ship === 0 ? ' · Freeship!' : ''));
+    }
+  }
   fireInitiateCheckout();
   document.getElementById('order-form').scrollIntoView({ behavior:'smooth', block:'start' });
 }
@@ -1161,7 +1215,7 @@ function chgVsQty(d){
 }
 function submitVariantSheet(){
   if(vsState.mode === 'add'){
-    ensureCartInitialized(); // giữ nguyên sản phẩm đầu trước khi thêm SP tiếp theo
+    ensureCartInitialized();
     addOrMergeCartItem(vsState.colorIdx, vsState.size, vsState.qty);
     closeVariantSheet();
     renderAllOrderUI();
@@ -1181,7 +1235,6 @@ function submitVariantSheet(){
     renderAllOrderUI();
     return;
   }
-  // edit existing item inside cartItems
   const target = cartItems.find(x => x.id === vsState.editId);
   if(target){
     const dup = cartItems.find(x => x.id !== target.id && x.colorIdx === vsState.colorIdx && x.size === vsState.size);
@@ -1410,6 +1463,7 @@ async function submitOrder(){
   if(!city){ toast('Vui lòng chọn Tỉnh/Thành phố'); const el=document.getElementById('f-city'); el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); return; }
   if(!addr){ toast('Vui lòng nhập địa chỉ nhận hàng'); const el=document.getElementById('f-addr'); el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); return; }
 
+  saveFormDraft();
   const c = calcOrder();
   curOrderCode = 'MUM' + String(Math.floor(10000 + Math.random() * 90000));
 
@@ -1442,6 +1496,11 @@ function openQrModal(code, amountVnd){
     <div class="qr-row"><span>Số tiền</span><strong style="color:var(--pk-d)">${amountVnd.toLocaleString('vi-VN')}đ</strong></div>
     <div class="qr-row"><span>Nội dung CK</span><span><strong style="color:var(--pk-d)">${esc(code)}</strong> <button class="cp-btn" onclick="copyText('${esc(code)}','Đã copy nội dung!')">Copy</button></span></div>
   `;
+  const rawZalo = (SETTINGS.shop && SETTINGS.shop.zalo) || '0868488884';
+  const phoneDigits = rawZalo.replace(/\D/g,'') || '0868488884';
+  const zUrl = rawZalo.startsWith('http') ? rawZalo : 'https://zalo.me/' + phoneDigits;
+  document.getElementById('qr-support').innerHTML =
+    `Cần hỗ trợ xác nhận nhanh? Gọi <a href="tel:${esc(phoneDigits)}">${esc(phoneDigits)}</a> hoặc nhắn <a href="${esc(zUrl)}" target="_blank" rel="noopener">Zalo shop</a>.`;
   const btn = document.getElementById('qr-confirm-btn');
   btn.disabled = false; btn.textContent = '✓ TÔI ĐÃ CHUYỂN KHOẢN';
   document.getElementById('qr-modal').classList.add('show');
@@ -1518,12 +1577,16 @@ function init(){
     return `<tr><td><strong>${s}</strong></td><td>${r.w}</td><td>${r.b}</td><td>${r.e}</td><td>${r.m}</td></tr>`;
   }).join('');
 
-  ['f-name','f-phone','f-city','f-addr'].forEach(id=>{
+  ['f-name','f-phone','f-city','f-addr','f-note'].forEach(id=>{
     const el = document.getElementById(id);
-    if(el) el.addEventListener('focus', fireInitiateCheckout, { once: true });
+    if(!el) return;
+    if(id !== 'f-note') el.addEventListener('focus', fireInitiateCheckout, { once: true });
+    el.addEventListener('input', saveFormDraft);
+    el.addEventListener('change', saveFormDraft);
   });
 
   document.getElementById('top-qty-minus').disabled = true;
+  loadFormDraft();
   renderColors();
   renderSizes();
   renderReviews();
