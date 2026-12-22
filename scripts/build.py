@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import html
 import json
 import re
@@ -18,10 +19,34 @@ def slugify(text: str) -> str:
     return text or "san-pham"
 
 
-def cld_url(url: str, width: int = 720) -> str:
+def cld_url(url: str, width: int = 720, fmt: str = "auto") -> str:
     if not url or "cloudinary.com" not in url or "/upload/" not in url:
         return url
-    return url.replace("/upload/", f"/upload/w_{width},c_fill,q_auto,f_auto/", 1)
+    return url.replace("/upload/", f"/upload/w_{width},c_fill,q_auto,f_{fmt}/", 1)
+
+
+def norm_phone(phone: str) -> str:
+    p = re.sub(r"[\s.\-()]", "", str(phone or ""))
+    if p.startswith("+84"):
+        p = "0" + p[3:]
+    elif p.startswith("84") and len(p) == 11:
+        p = "0" + p[2:]
+    return p
+
+
+def hash_vip_phones(phones: list) -> list[str]:
+    hashes = []
+    seen = set()
+    for raw in phones:
+        p = norm_phone(raw)
+        if not p:
+            continue
+        # Nếu đã là SHA-256 hash (64 ký tự hex) thì giữ nguyên
+        h = p.lower() if re.fullmatch(r"[0-9a-fA-F]{64}", p) else hashlib.sha256(p.encode("utf-8")).hexdigest()
+        if h not in seen:
+            seen.add(h)
+            hashes.append(h)
+    return hashes
 
 
 def safe_json(obj) -> str:
@@ -56,7 +81,7 @@ def main():
     products = load_json("products.json", [])
     settings = load_json("settings.json", {})
     vouchers = load_json("vouchers.json", [])
-    vip_phones = load_json("vip.json", [])
+    vip_hashes = hash_vip_phones(load_json("vip.json", []))
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
 
     site_url = settings.get("shop", {}).get("website", "https://mumbigsize.com").rstrip("/")
@@ -82,8 +107,9 @@ def main():
 
         canonical = f"{site_url}/p/{slug}/"
         imgs = all_images(p)
-        og_img = imgs[0] if imgs else f"{site_url}/og-image.jpg"
-        preload_img = cld_url(og_img, 720)
+        raw_og_img = imgs[0] if imgs else f"{site_url}/og-image.jpg"
+        og_img = cld_url(raw_og_img, 1200, fmt="jpg")
+        preload_img = cld_url(raw_og_img, 720, fmt="auto")
         extra_imgs = imgs[1:11]
 
         price_vnd = int(round(float(p.get("price", 0)) * 1000))
@@ -122,7 +148,7 @@ def main():
             .replace("{{PRODUCT_JSON}}", safe_json(p))
             .replace("{{SETTINGS_JSON}}", safe_json(settings))
             .replace("{{VOUCHERS_JSON}}", safe_json(vouchers))
-            .replace("{{VIP_JSON}}", safe_json(vip_phones))
+            .replace("{{VIP_JSON}}", safe_json(vip_hashes))
         )
 
         prod_dir = OUT_DIR / slug
