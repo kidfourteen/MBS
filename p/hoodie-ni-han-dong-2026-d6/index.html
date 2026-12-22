@@ -53,40 +53,55 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
   --pk:#E91E8C;--pk-d:#B80066;--pk-l:#FFF0F7;--pk-b:#F7C5DF;
-  --pu:#7B5EA7;--gr:#2E7D32;--gr-l:#E8F5E9;--am:#B45309;--am-l:#FEF3C7;
+  --pu:#7B5EA7;--gr:#1B873F;--gr-l:#E8F7ED;--am:#B45309;--am-l:#FEF3C7;
   --re:#D32F2F;--re-l:#FEECEC;--zl:#0068FF;--fb:#1877F2;
-  --bg:#FAF7FA;--card:#FFFFFF;--border:#EFE2EC;--text:#1F1F24;--muted:#6B6A72;
+  --bg:#F6F3F6;--card:#FFFFFF;--border:#EDE3EB;--text:#1F1F24;--muted:#6B6A72;
   --grad:linear-gradient(135deg,#E91E8C 0%,#9C27B0 100%);
   --font:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:calc(82px + var(--safe-b))}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:calc(96px + var(--safe-b))}
 a{color:inherit;text-decoration:none}
+button{font-family:var(--font)}
 .is-hidden{display:none!important}
 
 /* Container Mobile-First */
-.wrap{max-width:540px;margin:0 auto;background:var(--bg);min-height:100vh}
+.wrap{max-width:540px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 28px rgba(0,0,0,.04)}
 
 /* Header siêu gọn */
-.lp-head{position:sticky;top:0;z-index:100;height:50px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
+.lp-head{position:sticky;top:0;z-index:100;height:50px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
 .lp-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--text);padding:6px 10px;border-radius:8px;background:var(--bg)}
 .lp-brand{font-size:15px;font-weight:800;color:var(--pk);letter-spacing:-.2px}
 .lp-brand span{color:var(--pu)}
 .lp-fs-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--gr);background:var(--gr-l);padding:5px 9px;border-radius:14px;white-space:nowrap}
 .lp-zalo-top{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:var(--zl);padding:6px 11px;border-radius:20px}
 
-/* Gallery 4:5 vuốt ngang */
-.gallery{position:relative;background:#fff;overflow:hidden}
-.g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* Gallery 4:5 + mũi tên + dots + dải thumbnail chuẩn Shopee */
+.gallery{background:#fff;border-bottom:1px solid var(--border)}
+.g-stage{position:relative;overflow:hidden;background:#fdf3f8}
+.g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .g-track::-webkit-scrollbar{display:none}
 .g-slide{flex:0 0 100%;aspect-ratio:4/5;position:relative;scroll-snap-align:start;background:#fdf3f8}
-.g-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.g-counter{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:14px;backdrop-filter:blur(4px)}
-.g-badge{position:absolute;top:12px;left:12px;background:var(--pk);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:14px;box-shadow:0 3px 10px rgba(233,30,140,.35)}
+.g-slide img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--text);font-size:24px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .15s,background .15s;padding-bottom:2px}
+.g-arrow:active{transform:translateY(-50%) scale(.92)}
+.g-arrow:hover{background:#fff;color:var(--pk)}
+.g-prev{left:10px}
+.g-next{right:10px}
+.g-badge{position:absolute;top:12px;left:12px;z-index:3;background:var(--pk);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:14px;box-shadow:0 3px 10px rgba(233,30,140,.35)}
+.g-counter{position:absolute;bottom:12px;right:12px;z-index:3;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:14px;backdrop-filter:blur(4px)}
+.g-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:5px;padding:4px 8px;border-radius:12px;background:rgba(0,0,0,.22);backdrop-filter:blur(4px)}
+.g-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);border:none;cursor:pointer;transition:all .2s}
+.g-dot.active{width:18px;border-radius:4px;background:#fff}
+.g-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.g-thumbs::-webkit-scrollbar{display:none}
+.g-thumb{flex:0 0 58px;width:58px;height:58px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:#f7f2f6;cursor:pointer;opacity:.68;transition:all .15s}
+.g-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.g-thumb.active{border-color:var(--pk);opacity:1;box-shadow:0 2px 8px rgba(233,30,140,.22)}
 
 /* Card chung */
-.sec{background:var(--card);padding:16px 14px;margin-bottom:8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sec{background:var(--card);padding:15px 14px;margin-bottom:8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .sec-title{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 
 /* Khối giá & tên */
@@ -100,28 +115,46 @@ a{color:inherit;text-decoration:none}
 .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:12px;border-top:1px dashed var(--border)}
 .trust-it{background:var(--pk-l);border:1px solid var(--pk-b);border-radius:10px;padding:8px 5px;text-align:center;font-size:11px;font-weight:600;color:var(--pk-d);line-height:1.35}
 
-/* Chọn màu bằng thumbnail ảnh thật */
+/* Chọn màu & size trên trang */
 .opt-lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .opt-lbl strong{color:var(--pk-d)}
-.color-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.color-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
 .color-list::-webkit-scrollbar{display:none}
-.c-chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;border:1.5px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;font-family:var(--font);transition:all .15s}
+.c-chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border:1.5px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text);transition:all .15s}
 .c-chip img{width:34px;height:34px;border-radius:7px;object-fit:cover;display:block}
 .c-chip .c-dot{width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
 .c-chip.sel{border-color:var(--pk);background:var(--pk-l);color:var(--pk-d);box-shadow:0 0 0 2px rgba(233,30,140,.14)}
 
-/* Chọn size thông minh theo cân nặng */
-.weight-box{background:linear-gradient(135deg,#FFF5FA,#F6F0FF);border:1.5px solid var(--pk-b);border-radius:12px;padding:10px 12px;margin-bottom:12px}
-.weight-head{font-size:12px;font-weight:700;color:var(--pk-d);margin-bottom:8px}
+.weight-box{background:linear-gradient(135deg,#FFF5FA,#F6F0FF);border:1.5px solid var(--pk-b);border-radius:12px;padding:10px 12px;margin-bottom:11px}
+.weight-head{font-size:12px;font-weight:700;color:var(--pk-d);margin-bottom:7px}
 .weight-pills{display:flex;gap:6px;flex-wrap:wrap}
-.w-pill{padding:6px 10px;border-radius:16px;border:1px solid var(--pk-b);background:#fff;font-size:11.5px;font-weight:600;color:var(--text);cursor:pointer;font-family:var(--font)}
+.w-pill{padding:6px 10px;border-radius:16px;border:1px solid var(--pk-b);background:#fff;font-size:11.5px;font-weight:600;color:var(--text);cursor:pointer}
 .w-pill.sel{background:var(--grad);color:#fff;border-color:transparent}
 
 .size-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px}
-.s-btn{padding:10px 4px;border:1.5px solid var(--border);border-radius:9px;background:#fff;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;text-align:center;font-family:var(--font);transition:all .15s}
+.s-btn{padding:10px 4px;border:1.5px solid var(--border);border-radius:9px;background:#fff;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;text-align:center;transition:all .15s}
 .s-btn.sel{background:var(--pu);color:#fff;border-color:var(--pu)}
-.size-detail{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--text);display:flex;flex-wrap:wrap;gap:6px 14px;border:1px solid var(--border)}
+.size-detail{background:var(--bg);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--text);display:flex;flex-wrap:wrap;gap:5px 14px;border:1px solid var(--border)}
 .size-detail strong{color:var(--pk-d)}
+
+/* Khối hành động kiểu Shopee ngay dưới chọn phân loại */
+.top-action-box{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.top-qty-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top-qty-row span{font-size:13px;font-weight:700;color:var(--text)}
+.top-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-outline-pk{padding:12px 10px;border:1.5px solid var(--pk);background:var(--pk-l);color:var(--pk-d);border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;transition:all .15s;text-align:center}
+.btn-outline-pk:active{transform:scale(.98)}
+.btn-solid-pk{padding:12px 10px;border:none;background:var(--grad);color:#fff;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(233,30,140,.26);transition:opacity .15s}
+.btn-solid-pk:active{opacity:.9}
+.top-cart-hint{margin-top:9px;font-size:12px;color:var(--gr);background:var(--gr-l);border-radius:8px;padding:7px 10px;font-weight:600;line-height:1.45;display:none}
+.top-cart-hint.show{display:block}
+.top-cart-hint.warn{background:var(--pk-l);color:var(--pk-d)}
+
+/* Bộ đếm số lượng chung */
+.qty-ctrl{display:inline-flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;background:#fff;overflow:hidden;flex-shrink:0}
+.qty-ctrl button{width:30px;height:30px;border:none;background:var(--bg);font-size:17px;font-weight:700;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qty-ctrl button:disabled{opacity:.35;cursor:not-allowed}
+.qty-ctrl span{min-width:30px;text-align:center;font-weight:800;font-size:13.5px}
 
 /* Mô tả & Bảng size thu gọn */
 .desc-body{font-size:13.5px;line-height:1.75;color:#2D2C33;white-space:pre-line}
@@ -142,35 +175,40 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .rv-txt{font-size:13px;line-height:1.6;color:#333}
 .rv-ok{font-size:11px;color:var(--gr);font-weight:600;margin-top:4px}
 
-/* Form đặt hàng 1 bước */
-.order-sec{background:#fff;border:2px solid var(--pk-b);border-radius:16px;margin:10px 10px 16px;padding:16px 14px;box-shadow:0 6px 24px rgba(233,30,140,.08)}
-.order-head{text-align:center;margin-bottom:14px}
-.order-head h2{font-size:17px;font-weight:800;color:var(--pk-d)}
-.order-head p{font-size:12px;color:var(--muted);margin-top:2px}
+/* ══ FORM ĐẶT HÀNG PHONG CÁCH SHOPEE ══ */
+.order-sec{background:#fff;border:1.5px solid var(--pk-b);border-radius:16px;margin:10px 10px 16px;padding:15px 14px;box-shadow:0 6px 24px rgba(233,30,140,.08)}
+.order-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.order-head h2{font-size:16.5px;font-weight:800;color:var(--text)}
+.order-head-cnt{font-size:12px;font-weight:700;color:var(--pk-d);background:var(--pk-l);padding:3px 9px;border-radius:12px;white-space:nowrap}
 
-/* Gói Combo 1 SP vs 2+ SP Freeship */
-.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.pack-card{position:relative;border:1.5px solid var(--border);border-radius:12px;padding:11px 10px;background:#fff;cursor:pointer;text-align:left;font-family:var(--font);transition:all .15s}
-.pack-card.sel{border-color:var(--pk);background:var(--pk-l);box-shadow:0 0 0 2px rgba(233,30,140,.12)}
-.pack-badge{position:absolute;top:-9px;right:8px;background:var(--gr);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:10px;letter-spacing:.2px}
-.pack-title{font-size:13px;font-weight:800;color:var(--text);margin-bottom:2px}
-.pack-price{font-size:15px;font-weight:800;color:var(--pk-d)}
-.pack-sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
+/* Thanh tiến độ Freeship kiểu Shopee */
+.fs-banner{background:#FFF7FB;border:1px solid var(--pk-b);border-radius:11px;padding:10px 12px;margin-bottom:12px}
+.fs-banner.unlocked{background:var(--gr-l);border-color:#A7DFB9}
+.fs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--pk-d);margin-bottom:6px;line-height:1.35}
+.fs-banner.unlocked .fs-top{color:var(--gr)}
+.fs-track{height:6px;background:rgba(0,0,0,.08);border-radius:4px;overflow:hidden}
+.fs-fill{height:100%;background:var(--grad);border-radius:4px;transition:width .25s ease}
+.fs-banner.unlocked .fs-fill{background:var(--gr)}
 
-/* Danh sách món trong đơn */
-.items-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:14px}
-.item-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
-.item-row + .item-row{border-top:1px dashed var(--border);margin-top:4px;padding-top:10px}
-.item-main-info{flex:1;min-width:0;font-size:12.5px}
-.item-main-info strong{display:block;color:var(--text)}
-.item-main-info span{font-size:11px;color:var(--muted)}
-.item-extra-ctrl{flex:1;display:grid;grid-template-columns:1fr 78px;gap:6px}
-.item-extra-ctrl select{padding:8px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:var(--font);background:#fff;color:var(--text)}
-.item-del{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--re);font-size:16px;font-weight:700;cursor:pointer;flex-shrink:0}
-.qty-ctrl{display:inline-flex;align-items:center;border:1.5px solid var(--pk-b);border-radius:8px;background:#fff;overflow:hidden;flex-shrink:0}
-.qty-ctrl button{width:30px;height:30px;border:none;background:transparent;font-size:17px;font-weight:700;color:var(--pk-d);cursor:pointer}
-.qty-ctrl span{min-width:26px;text-align:center;font-weight:800;font-size:13.5px}
-.add-extra-btn{width:100%;margin-top:8px;padding:9px 10px;border:1.5px dashed var(--pk-b);border-radius:9px;background:#fff;color:var(--pk-d);font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
+/* Thẻ từng phân loại kiểu giỏ hàng Shopee */
+.sp-cart-list{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
+.sp-card{display:flex;gap:10px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:10px;align-items:flex-start}
+.sp-card-img{width:68px;height:68px;border-radius:8px;object-fit:cover;background:#fdf3f8;border:1px solid var(--border);flex-shrink:0}
+.sp-card-body{flex:1;min-width:0}
+.sp-card-title{font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+.sp-var-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #E5D7E3;border-radius:6px;background:#F7F5F7;color:#444;font-size:11.5px;font-weight:600;cursor:pointer;margin-bottom:8px;max-width:100%}
+.sp-var-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-var-btn:active{background:var(--pk-l);border-color:var(--pk-b);color:var(--pk-d)}
+.sp-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-card-price{font-size:14.5px;font-weight:800;color:var(--pk-d)}
+.sp-card-right{display:flex;align-items:center;gap:6px}
+.sp-del-btn{width:28px;height:28px;border-radius:7px;border:1px solid #F2D6D6;background:#FFF5F5;color:var(--re);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+.add-more-btn{width:100%;padding:11px 12px;border:1.5px dashed var(--pk);border-radius:11px;background:var(--pk-l);color:var(--pk-d);font-size:13px;font-weight:800;cursor:pointer;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.add-more-btn:active{opacity:.85}
+
+.sec-divider{height:1px;background:var(--border);margin:4px 0 14px}
+.sub-head{font-size:13px;font-weight:800;color:var(--text);margin-bottom:10px}
 
 .fg{margin-bottom:11px}
 .fg label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text)}
@@ -178,7 +216,7 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--pk);background:#fff}
 .fg textarea{height:60px;resize:none}
 .vip-pill{display:none;margin-top:6px;background:linear-gradient(90deg,#F59E0B,#E91E8C);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;width:fit-content}
-.note-toggle{background:none;border:none;color:var(--pu);font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font);padding:2px 0 8px}
+.note-toggle{background:none;border:none;color:var(--pu);font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 0 10px;display:inline-block}
 
 .pay-opt{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1.5px solid var(--border);border-radius:11px;margin-bottom:8px;cursor:pointer;background:#fff;transition:all .15s}
 .pay-opt.sel{border-color:var(--pk);background:var(--pk-l)}
@@ -187,28 +225,57 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .pay-opt span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
 .pay-tag{display:inline-block;background:var(--gr-l);color:var(--gr);font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:10px;margin-left:4px}
 
-.v-row{display:flex;gap:8px;margin-bottom:4px}
-.v-row input{flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;font-family:var(--font);background:var(--bg);outline:none}
-.v-row button{padding:0 16px;border:none;border-radius:10px;background:var(--pu);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.v-row{display:flex;gap:8px;margin-bottom:4px;align-items:stretch}
+.v-row input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;font-family:var(--font);background:var(--bg);outline:none}
+.v-row input:focus{border-color:var(--pk);background:#fff}
+.v-row button{padding:0 16px;border:none;border-radius:10px;background:var(--pu);color:#fff;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:42px}
 .v-msg{font-size:12px;font-weight:600;min-height:18px;margin-bottom:8px}
 
-.sum-box{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:12px;margin:12px 0}
-.sum-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:3px 0}
+.sum-box{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:12px;margin:10px 0 14px}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:3px 0;gap:10px}
 .sum-row.tot{font-size:16px;font-weight:800;color:var(--pk-d);border-top:1px solid var(--border);margin-top:6px;padding-top:8px}
 
-.btn-submit{width:100%;padding:15px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;font-family:var(--font);box-shadow:0 6px 18px rgba(233,30,140,.32)}
+.btn-submit{width:100%;padding:15px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(233,30,140,.32)}
 .btn-submit:disabled{opacity:.6;cursor:not-allowed}
 
-/* Sticky Bottom Bar duy nhất */
-.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1.5px solid var(--border);padding:9px 12px calc(9px + var(--safe-b));box-shadow:0 -4px 18px rgba(0,0,0,.08)}
-.sticky-inner{max-width:540px;margin:0 auto;display:flex;gap:10px;align-items:center}
-.sb-chat{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--zl);background:#EEF5FF;color:var(--zl);font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* Sticky Bottom Bar kiểu Shopee */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.98);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px 10px calc(8px + var(--safe-b));box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+.sticky-inner{max-width:540px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.sb-chat{width:44px;height:46px;border-radius:10px;border:1.5px solid var(--zl);background:#EEF5FF;color:var(--zl);font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sb-chat-fb{border-color:var(--fb);background:#EEF4FF;color:var(--fb)}
-.sb-total{display:flex;flex-direction:column;min-width:110px}
-.sb-total-lbl{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.2}
-.sb-total-val{font-size:17px;font-weight:800;color:var(--pk-d);line-height:1.2}
-.sb-fs{font-size:10px;color:var(--gr);font-weight:700}
-.sb-buy{flex:1;height:48px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:var(--font);box-shadow:0 4px 14px rgba(233,30,140,.3)}
+.sb-cart-btn{position:relative;height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--pk);background:var(--pk-l);color:var(--pk-d);font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0}
+.sb-cart-ic{font-size:17px;line-height:1}
+.sb-badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:var(--re);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff}
+.sb-buy{flex:1;height:46px;border:none;border-radius:10px;background:var(--grad);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(233,30,140,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:0 10px}
+.sb-buy strong{font-size:14px;font-weight:800}
+.sb-buy span{font-size:11px;font-weight:600;opacity:.95}
+
+/* ══ BOTTOM SHEET CHỌN PHÂN LOẠI (SHOPEE STYLE) ══ */
+.vs-bg{display:none;position:fixed;inset:0;z-index:450;background:rgba(0,0,0,.52);align-items:flex-end;justify-content:center}
+.vs-bg.show{display:flex}
+.vs-sheet{width:100%;max-width:540px;max-height:86vh;background:#fff;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:vsUp .22s ease-out}
+@keyframes vsUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.vs-head{display:flex;gap:12px;padding:14px 14px 12px;border-bottom:1px solid var(--border);position:relative;align-items:flex-end}
+.vs-head img{width:88px;height:88px;border-radius:10px;object-fit:cover;border:1px solid var(--border);background:#fdf3f8;flex-shrink:0}
+.vs-head-info{flex:1;min-width:0;padding-right:28px}
+.vs-price{font-size:20px;font-weight:800;color:var(--pk-d);line-height:1.2}
+.vs-old{font-size:12.5px;color:#999;text-decoration:line-through;margin-left:6px;font-weight:500}
+.vs-chosen{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.vs-chosen strong{color:var(--text)}
+.vs-x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--bg);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vs-body{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.vs-lbl{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:8px}
+.vs-colors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.vs-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.vs-sbtn{padding:8px 4px;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;text-align:center;line-height:1.25}
+.vs-sbtn strong{display:block;font-size:13px;color:var(--text)}
+.vs-sbtn span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.vs-sbtn.sel{border-color:var(--pk);background:var(--pk-l)}
+.vs-sbtn.sel strong{color:var(--pk-d)}
+.vs-size-hint{font-size:11.5px;color:var(--muted);background:var(--bg);border-radius:8px;padding:7px 10px;margin-bottom:14px}
+.vs-qty-row{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+.vs-qty-row > span{font-size:13px;font-weight:700}
+.vs-foot{padding:10px 14px calc(12px + var(--safe-b));border-top:1px solid var(--border);background:#fff}
 
 /* Modal VietQR & Thành công */
 .modal-bg{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.62);align-items:center;justify-content:center;padding:12px;overflow-y:auto}
@@ -223,13 +290,13 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .qr-info{text-align:left;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:12.5px;margin-bottom:10px}
 .qr-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;gap:8px}
 .qr-row strong{color:var(--text)}
-.cp-btn{border:1px solid var(--pk-b);background:var(--pk-l);color:var(--pk-d);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;font-family:var(--font)}
+.cp-btn{border:1px solid var(--pk-b);background:var(--pk-l);color:var(--pk-d);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer}
 .qr-actions{display:flex;gap:8px;margin-bottom:10px}
-.qr-dl{flex:1;padding:10px;border:1.5px solid var(--pk);background:#fff;color:var(--pk-d);border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
-.qr-confirm-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;font-family:var(--font);box-shadow:0 6px 18px rgba(233,30,140,.3)}
+.qr-dl{flex:1;padding:10px;border:1.5px solid var(--pk);background:#fff;color:var(--pk-d);border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.qr-confirm-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(233,30,140,.3)}
 .qr-confirm-btn:disabled{opacity:.6;cursor:not-allowed}
 
-#toast{position:fixed;bottom:calc(92px + var(--safe-b));left:50%;transform:translateX(-50%);background:#1F1F24;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:24px;z-index:900;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+#toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%);background:rgba(31,31,36,.95);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:24px;z-index:900;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 </style>
 </head>
@@ -245,11 +312,17 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
     <a class="lp-zalo-top is-hidden" data-chat="1" id="zalo-top-btn" href="https://zalo.me/0868488884" target="_blank" rel="noopener">💬 Tư vấn</a>
   </header>
 
-  <!-- Gallery -->
+  <!-- Gallery có mũi tên, dots, counter và dải ảnh thumbnail -->
   <section class="gallery">
-    <div class="g-track" id="g-track"></div>
-    <span class="g-badge" id="g-badge" style="display:none"></span>
-    <span class="g-counter" id="g-counter">1/1</span>
+    <div class="g-stage">
+      <div class="g-track" id="g-track"></div>
+      <span class="g-badge" id="g-badge" style="display:none"></span>
+      <button type="button" class="g-arrow g-prev is-hidden" id="g-prev" onclick="moveSlide(-1)" aria-label="Ảnh trước">‹</button>
+      <button type="button" class="g-arrow g-next is-hidden" id="g-next" onclick="moveSlide(1)" aria-label="Ảnh sau">›</button>
+      <div class="g-dots is-hidden" id="g-dots"></div>
+      <span class="g-counter" id="g-counter">1/1</span>
+    </div>
+    <div class="g-thumbs is-hidden" id="g-thumbs"></div>
   </section>
 
   <!-- Giá & Cam kết -->
@@ -273,7 +346,7 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
     </div>
   </section>
 
-  <!-- Chọn Màu & Chọn Size thông minh -->
+  <!-- Chọn Màu, Size & nút Thêm vào đơn kiểu Shopee -->
   <section class="sec">
     <div class="opt-lbl"><span>1. Chọn màu sắc</span><strong id="sel-color-name"></strong></div>
     <div class="color-list" id="color-list"></div>
@@ -285,6 +358,22 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
     </div>
     <div class="size-grid" id="size-grid"></div>
     <div class="size-detail" id="size-detail"></div>
+
+    <div class="top-action-box">
+      <div class="top-qty-row">
+        <span>Số lượng</span>
+        <div class="qty-ctrl">
+          <button type="button" id="top-qty-minus" onclick="chgTopQty(-1)">−</button>
+          <span id="top-qty">1</span>
+          <button type="button" onclick="chgTopQty(1)">+</button>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn-outline-pk" onclick="addCurrentTopToCart()">🛒 Thêm vào đơn</button>
+        <button type="button" class="btn-solid-pk" onclick="goToOrderForm()">Mua ngay</button>
+      </div>
+      <div class="top-cart-hint" id="top-cart-hint"></div>
+    </div>
   </section>
 
   <!-- Mô tả & Bảng size -->
@@ -307,36 +396,32 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
       <div class="rv-big" id="rv-big">4.8</div>
       <div>
         <div class="stars" style="font-size:14px">★★★★★</div>
-        <div style="font-size:11.5px;color:var(--muted)" id="rv-sub">Khách hàng hài lòng với form dáng & chất vải</div>
+        <div style="font-size:11.5px;color:var(--muted)">Khách hàng hài lòng với form dáng &amp; chất vải</div>
       </div>
     </div>
     <div id="rv-list"></div>
   </section>
 
-  <!-- Form đặt hàng 1 bước -->
+  <!-- Form đặt hàng chuẩn Shopee -->
   <section class="order-sec" id="order-form">
     <div class="order-head">
-      <h2>🛒 Đặt hàng nhanh (1 bước)</h2>
-      <p>Mua từ <strong>2 sản phẩm miễn phí ship toàn quốc</strong></p>
+      <h2>🛒 Đơn hàng của bạn</h2>
+      <span class="order-head-cnt" id="items-count-lbl">1 sản phẩm</span>
     </div>
 
-    <!-- Chọn gói 1 SP vs 2+ SP Freeship -->
-    <div class="pack-grid">
-      <button type="button" class="pack-card sel" id="pack-1" onclick="selectPack(1)">
-        <div class="pack-title">Mua 1 sản phẩm</div>
-        <div class="pack-price" id="pack-1-price"></div>
-        <div class="pack-sub" id="pack-1-sub"></div>
-      </button>
-      <button type="button" class="pack-card" id="pack-2" onclick="selectPack(2)">
-        <span class="pack-badge">FREESHIP 🚚</span>
-        <div class="pack-title">Mua 2 sản phẩm</div>
-        <div class="pack-price" id="pack-2-price"></div>
-        <div class="pack-sub">Chọn màu & size khác nhau</div>
-      </button>
+    <!-- Thanh tiến độ Freeship kiểu Shopee -->
+    <div class="fs-banner" id="fs-banner">
+      <div class="fs-top" id="fs-banner-txt"></div>
+      <div class="fs-track"><div class="fs-fill" id="fs-bar-fill" style="width:50%"></div></div>
     </div>
 
-    <!-- Danh sách sản phẩm đã chọn (hỗ trợ mix màu/size) -->
-    <div class="items-box" id="items-box"></div>
+    <!-- Danh sách phân loại đã chọn (mỗi dòng 1 màu+size riêng biệt) -->
+    <div class="sp-cart-list" id="sp-cart-list"></div>
+
+    <button type="button" class="add-more-btn" onclick="openVariantSheet('add')">+ Chọn thêm màu / size khác</button>
+
+    <div class="sec-divider"></div>
+    <div class="sub-head">📍 Thông tin nhận hàng</div>
 
     <div class="fg">
       <label for="f-name">Họ và tên *</label>
@@ -362,29 +447,30 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
       <textarea id="f-note" placeholder="Giao giờ hành chính, gọi trước khi giao..."></textarea>
     </div>
 
-    <div class="fg">
-      <label>Phương thức thanh toán</label>
-      <label class="pay-opt sel" onclick="setPay(this,'cod')">
-        <input type="radio" name="pay" value="cod" checked>
-        <div>
-          <strong>💵 Thanh toán khi nhận hàng (COD)</strong>
-          <span>Kiểm tra hàng trước khi trả tiền. Freeship từ 2 SP hoặc đơn 500.000đ.</span>
-        </div>
-      </label>
-      <label class="pay-opt" onclick="setPay(this,'bank')">
-        <input type="radio" name="pay" value="bank">
-        <div>
-          <strong>🏦 Chuyển khoản VietQR <span class="pay-tag" id="prepay-badge">Giảm 30.000đ</span></strong>
-          <span>Quét QR tự điền số tiền & nội dung. Chuyển xong bấm xác nhận để shop check đơn ngay.</span>
-        </div>
-      </label>
-    </div>
+    <div class="sub-head" style="margin-top:4px">💳 Phương thức thanh toán</div>
+    <label class="pay-opt sel" onclick="setPay(this,'cod')">
+      <input type="radio" name="pay" value="cod" checked>
+      <div>
+        <strong>💵 Thanh toán khi nhận hàng (COD)</strong>
+        <span>Kiểm tra hàng trước khi trả tiền. Freeship từ 2 SP hoặc đơn 500.000đ.</span>
+      </div>
+    </label>
+    <label class="pay-opt" onclick="setPay(this,'bank')">
+      <input type="radio" name="pay" value="bank">
+      <div>
+        <strong>🏦 Chuyển khoản VietQR <span class="pay-tag" id="prepay-badge">Giảm 30.000đ</span></strong>
+        <span>Quét QR tự điền số tiền &amp; nội dung. Chuyển xong bấm xác nhận để shop check đơn ngay.</span>
+      </div>
+    </label>
 
-    <div class="v-row">
-      <input id="f-voucher" placeholder="Nhập mã giảm giá (nếu có)">
-      <button type="button" onclick="applyVoucher()">Áp dụng</button>
+    <div style="margin-top:12px">
+      <div class="sub-head" style="margin-bottom:6px">🎟 Mã giảm giá</div>
+      <div class="v-row">
+        <input id="f-voucher" placeholder="Nhập mã giảm giá (nếu có)">
+        <button type="button" onclick="applyVoucher()">Áp dụng</button>
+      </div>
+      <div class="v-msg" id="v-msg"></div>
     </div>
-    <div class="v-msg" id="v-msg"></div>
 
     <div class="sum-box" id="sum-box"></div>
 
@@ -392,17 +478,52 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
   </section>
 </div>
 
-<!-- Sticky Bottom Bar (ẩn Mess/Zalo tạm thời qua SHOW_CHAT_BUTTONS = false) -->
+<!-- Sticky Bottom Bar kiểu Shopee -->
 <div class="sticky-bar">
   <div class="sticky-inner">
     <a class="sb-chat sb-chat-fb is-hidden" data-chat="1" id="fb-bot-btn" href="https://m.me/mumbigsize.com" target="_blank" rel="noopener" aria-label="Nhắn Messenger">💙</a>
     <a class="sb-chat is-hidden" data-chat="1" id="zalo-bot-btn" href="https://zalo.me/0868488884" target="_blank" rel="noopener" aria-label="Chat Zalo">💬</a>
-    <div class="sb-total">
-      <span class="sb-total-lbl">Tổng thanh toán</span>
-      <span class="sb-total-val" id="sb-total-val"></span>
-      <span class="sb-fs" id="sb-fs-tag"></span>
+    <button type="button" class="sb-cart-btn" onclick="openVariantSheet('add')" aria-label="Chọn thêm phân loại">
+      <span class="sb-cart-ic">🛒</span>
+      <span>Thêm SP</span>
+      <span class="sb-badge" id="sb-badge">1</span>
+    </button>
+    <button type="button" class="sb-buy" id="sb-buy-btn" onclick="handleStickyBuy()">
+      <strong id="sb-buy-title">Mua ngay</strong>
+      <span id="sb-buy-sub"></span>
+    </button>
+  </div>
+</div>
+
+<!-- Bottom Sheet chọn phân loại kiểu Shopee -->
+<div class="vs-bg" id="vs-bg" onclick="if(event.target===this)closeVariantSheet()">
+  <div class="vs-sheet" role="dialog" aria-modal="true" aria-labelledby="vs-chosen-txt">
+    <div class="vs-head">
+      <img id="vs-img" alt="">
+      <div class="vs-head-info">
+        <div><span class="vs-price" id="vs-price"></span><span class="vs-old" id="vs-old"></span></div>
+        <div class="vs-chosen" id="vs-chosen-txt"></div>
+      </div>
+      <button type="button" class="vs-x" onclick="closeVariantSheet()" aria-label="Đóng">×</button>
     </div>
-    <button type="button" class="sb-buy" id="sb-buy-btn" onclick="handleStickyBuy()">ĐẶT HÀNG NGAY →</button>
+    <div class="vs-body">
+      <div class="vs-lbl">Màu sắc</div>
+      <div class="vs-colors" id="vs-colors"></div>
+      <div class="vs-lbl">Size (kèm cân nặng gợi ý)</div>
+      <div class="vs-sizes" id="vs-sizes"></div>
+      <div class="vs-size-hint" id="vs-size-hint"></div>
+      <div class="vs-qty-row">
+        <span>Số lượng</span>
+        <div class="qty-ctrl">
+          <button type="button" id="vs-qty-minus" onclick="chgVsQty(-1)">−</button>
+          <span id="vs-qty">1</span>
+          <button type="button" onclick="chgVsQty(1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="vs-foot">
+      <button type="button" class="btn-submit" id="vs-submit" onclick="submitVariantSheet()">Thêm vào đơn</button>
+    </div>
   </div>
 </div>
 
@@ -468,7 +589,6 @@ const PROVINCES = [
   'Thái Nguyên','Thanh Hóa','Tuyên Quang','Vĩnh Long'
 ];
 
-// Review templates tách riêng theo nhóm danh mục
 const REVIEW_POOLS = {
   outerwear: [
     {t:'Mình {W}kg mặc size {S} vừa khít. Vải băng lạnh mát tay, đi nắng buổi trưa không thấy bí. Khóa kéo trơn, rất ưng!',r:5},
@@ -530,16 +650,25 @@ const REVIEW_NAMES = [
   'Nguyễn Lan Anh','Trần Hoài Linh','Lê Hồng Vân','Phạm Bảo Hân','Hoàng Diệu Linh'
 ];
 
+// State
 let selColorIdx = 0;
 let selSize = (PRODUCT.sizes && PRODUCT.sizes[0]) || 'XL';
-let qty1 = 1;
-let extraItems = []; // mảng {colorIdx, size} cho món thứ 2, 3...
+let topQty = 1;
+let galleryImgs = [];
+let galleryIdx = 0;
+
+// Giỏ phân loại duy nhất (Shopee model): nếu rỗng -> đơn xem trước theo lựa chọn ở đầu trang
+let cartItems = [];
+let nextCartId = 1;
+let vsState = { mode: 'add', editId: null, colorIdx: 0, size: selSize, qty: 1 };
+
 let payMethod = 'cod';
 let appliedVoucher = null;
 let isVip = false;
 let curOrderCode = '';
 let pendingBankOrder = null;
 let icFired = false;
+let stickyInOrderMode = false;
 const firedPurchaseCodes = new Set();
 
 function esc(s){
@@ -555,6 +684,19 @@ function cldUrl(url, w){
   if(!url || url.indexOf('cloudinary.com') === -1 || url.indexOf('/upload/') === -1) return url;
   return url.replace('/upload/', '/upload/w_'+w+',c_fill,q_auto,f_auto/');
 }
+function getColorThumb(cIdx, w){
+  const colors = PRODUCT.colors || [];
+  const c = colors[cIdx] || colors[0];
+  if(c && c.images && c.images[0]) return cldUrl(c.images[0], w || 160);
+  for(let i=0;i<colors.length;i++){
+    if(colors[i] && colors[i].images && colors[i].images[0]) return cldUrl(colors[i].images[0], w || 160);
+  }
+  return '';
+}
+function getColorName(cIdx){
+  const colors = PRODUCT.colors || [];
+  return (colors[cIdx] && colors[cIdx].name) || 'Mặc định';
+}
 function toast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
@@ -566,7 +708,7 @@ function copyText(txt, msg){
   } else { toast('Nội dung: ' + txt); }
 }
 
-/* ══ UTM & fbclid Tracking ══ */
+/* ══ UTM & fbclid ══ */
 function loadUtm(){
   const keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
   let stored = {};
@@ -585,16 +727,26 @@ function loadUtm(){
 const UTM_DATA = loadUtm();
 
 /* ══ Pixel Helpers ══ */
-function getOrderContents(){
-  const totalQty = getTotalQty();
-  return [{ id: String(PRODUCT.id), quantity: totalQty }];
-}
 function trackPixel(evt, params, opts){
   if(typeof fbq === 'undefined') return;
   try{
     if(opts) fbq('track', evt, params || {}, opts);
     else fbq('track', evt, params || {});
   }catch(e){}
+}
+function getOrderContents(){
+  const c = calcOrder();
+  return [{ id: String(PRODUCT.id), quantity: c.totalQty }];
+}
+function fireAddToCart(q){
+  trackPixel('AddToCart', {
+    content_type: 'product',
+    content_ids: [String(PRODUCT.id)],
+    content_name: PRODUCT.name,
+    contents: [{ id: String(PRODUCT.id), quantity: q || 1 }],
+    value: (PRODUCT.price || 0) * (q || 1) * 1000,
+    currency: 'VND'
+  });
 }
 function fireInitiateCheckout(){
   if(icFired) return;
@@ -659,7 +811,7 @@ function getRating(p){
   return 4.9;
 }
 
-/* ══ Khởi tạo từ ?color= và ?size= ══ */
+/* ══ ?color= & ?size= ══ */
 function applyUrlVariants(){
   const params = new URLSearchParams(location.search);
   const colors = PRODUCT.colors || [];
@@ -692,95 +844,101 @@ function getPricingConfig(){
     prepayK: Math.round((Number(si.prepayDiscount) || 30000) / 1000)
   };
 }
+
+/* ══ Model Giỏ phân loại chuẩn Shopee ══ */
+function getEffectiveItems(){
+  if(cartItems.length > 0) return cartItems;
+  return [{ id: 'preview', colorIdx: selColorIdx, size: selSize, qty: topQty }];
+}
+function ensureCartInitialized(){
+  if(cartItems.length === 0){
+    cartItems.push({ id: nextCartId++, colorIdx: selColorIdx, size: selSize, qty: topQty });
+  }
+}
 function getTotalQty(){
-  return qty1 + extraItems.length;
+  return getEffectiveItems().reduce((s, it)=> s + it.qty, 0);
+}
+function addOrMergeCartItem(colorIdx, size, qtyToAdd){
+  const q = Math.max(1, Number(qtyToAdd) || 1);
+  const existing = cartItems.find(it => it.colorIdx === colorIdx && it.size === size);
+  if(existing){
+    existing.qty = Math.min(20, existing.qty + q);
+  } else {
+    cartItems.push({ id: nextCartId++, colorIdx, size, qty: Math.min(20, q) });
+  }
+  fireAddToCart(q);
 }
 
-function init(){
-  applyUrlVariants();
-
-  // Hiện/ẩn nút chat (tạm thời ẩn)
-  if(SHOW_CHAT_BUTTONS){
-    const zalo = (SETTINGS.shop && SETTINGS.shop.zalo) || '0868488884';
-    const zUrl = zalo.startsWith('http') ? zalo : 'https://zalo.me/' + zalo.replace(/\D/g,'');
-    document.getElementById('zalo-top-btn').href = zUrl;
-    document.getElementById('zalo-bot-btn').href = zUrl;
-    document.getElementById('hdr-fs-chip').classList.add('is-hidden');
-    document.querySelectorAll('[data-chat="1"]').forEach(el => el.classList.remove('is-hidden'));
-  }
-
-  const cfg = getPricingConfig();
-  document.getElementById('prepay-badge').textContent = 'Giảm ' + fmtVnd(cfg.prepayK);
-
-  document.getElementById('p-name').textContent = PRODUCT.name;
-  document.getElementById('p-price').textContent = fmtVnd(PRODUCT.price);
-  if(PRODUCT.old > PRODUCT.price){
-    const disc = Math.round((1 - PRODUCT.price / PRODUCT.old) * 100);
-    document.getElementById('p-old').textContent = fmtVnd(PRODUCT.old);
-    document.getElementById('p-save').textContent = 'Tiết kiệm ' + fmtVnd(PRODUCT.old - PRODUCT.price);
-    const b = document.getElementById('g-badge');
-    b.textContent = 'SALE -' + disc + '%'; b.style.display = 'inline-block';
-  }
-  const rating = getRating(PRODUCT);
-  document.getElementById('p-rating').textContent = rating.toFixed(1);
-  document.getElementById('rv-big').textContent = rating.toFixed(1);
-  document.getElementById('p-sold').textContent = 'Đã bán ' + (PRODUCT.sold || 0).toLocaleString('vi-VN');
-  document.getElementById('p-desc').textContent = PRODUCT.desc || 'Thiết kế riêng cho nàng bigsize 50–130kg, form chuẩn che khuyết điểm, chất vải mềm đẹp thoải mái cả ngày.';
-
-  // Giá trên 2 thẻ combo
-  document.getElementById('pack-1-price').textContent = fmtVnd(PRODUCT.price);
-  document.getElementById('pack-1-sub').textContent = PRODUCT.price >= cfg.freeFromK ? 'Miễn phí ship toàn quốc' : ('+ ' + fmtVnd(cfg.shipFeeK) + ' phí ship');
-  document.getElementById('pack-2-price').textContent = fmtVnd(PRODUCT.price * 2);
-
-  // Provinces
-  document.getElementById('f-city').innerHTML = '<option value="">-- Chọn tỉnh / thành phố --</option>' +
-    PROVINCES.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
-
-  // Size table
-  document.getElementById('sz-tbl-body').innerHTML = Object.keys(SIZE_TABLE).map(s=>{
-    const r = SIZE_TABLE[s];
-    return `<tr><td><strong>${s}</strong></td><td>${r.w}</td><td>${r.b}</td><td>${r.e}</td><td>${r.m}</td></tr>`;
-  }).join('');
-
-  // Trigger InitiateCheckout khi khách bắt đầu nhập form
-  ['f-name','f-phone','f-city','f-addr'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) el.addEventListener('focus', fireInitiateCheckout, { once: true });
-  });
-
-  renderColors();
-  renderSizes();
-  renderReviews();
-  renderItemsBox();
-  updateSummary();
-
-  trackPixel('ViewContent', {
-    content_type: 'product',
-    content_ids: [String(PRODUCT.id)],
-    content_name: PRODUCT.name,
-    content_category: PRODUCT.cat || '',
-    contents: [{ id: String(PRODUCT.id), quantity: 1 }],
-    value: (PRODUCT.price || 0) * 1000,
-    currency: 'VND'
-  });
-}
-
+/* ══ Gallery 4:5 có mũi tên, dots và thumbnails ══ */
 function renderGallery(){
   const colors = PRODUCT.colors || [];
-  const imgs = (colors[selColorIdx] && colors[selColorIdx].images) || [];
+  galleryImgs = ((colors[selColorIdx] && colors[selColorIdx].images) || []).filter(Boolean);
+  if(galleryImgs.length === 0){
+    const fb = getColorThumb(selColorIdx, 720);
+    if(fb) galleryImgs = [fb];
+  }
+  galleryIdx = 0;
+
   const track = document.getElementById('g-track');
-  track.innerHTML = imgs.map((src, i)=>
-    `<div class="g-slide"><img src="${esc(cldUrl(src, 720))}" alt="${esc(PRODUCT.name)}" ${i===0?'fetchpriority="high"':'loading="lazy"'}></div>`
+  track.innerHTML = galleryImgs.map((src, i)=>
+    `<div class="g-slide"><img src="${esc(cldUrl(src, 720))}" alt="${esc(PRODUCT.name)} - ảnh ${i+1}" ${i===0?'fetchpriority="high"':'loading="lazy"'}></div>`
   ).join('');
   track.scrollLeft = 0;
-  const cnt = document.getElementById('g-counter');
-  cnt.textContent = '1/' + Math.max(1, imgs.length);
+
+  const multi = galleryImgs.length > 1;
+  document.getElementById('g-prev').classList.toggle('is-hidden', !multi);
+  document.getElementById('g-next').classList.toggle('is-hidden', !multi);
+  document.getElementById('g-dots').classList.toggle('is-hidden', !multi);
+  document.getElementById('g-thumbs').classList.toggle('is-hidden', !multi);
+
+  if(multi){
+    document.getElementById('g-dots').innerHTML = galleryImgs.map((_, i)=>
+      `<button type="button" class="g-dot${i===0?' active':''}" onclick="goToSlide(${i})" aria-label="Xem ảnh ${i+1}"></button>`
+    ).join('');
+    document.getElementById('g-thumbs').innerHTML = galleryImgs.map((src, i)=>
+      `<button type="button" class="g-thumb${i===0?' active':''}" onclick="goToSlide(${i})" aria-label="Ảnh ${i+1}"><img src="${esc(cldUrl(src, 140))}" alt="" loading="lazy"></button>`
+    ).join('');
+  }
+  updateGalleryUI(0);
+
+  let raf = null;
   track.onscroll = ()=>{
-    const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1;
-    cnt.textContent = Math.min(imgs.length, Math.max(1, idx)) + '/' + Math.max(1, imgs.length);
+    if(raf) return;
+    raf = requestAnimationFrame(()=>{
+      raf = null;
+      const w = Math.max(1, track.clientWidth);
+      const idx = Math.min(galleryImgs.length - 1, Math.max(0, Math.round(track.scrollLeft / w)));
+      if(idx !== galleryIdx){
+        galleryIdx = idx;
+        updateGalleryUI(idx);
+      }
+    });
   };
 }
+function updateGalleryUI(idx){
+  const total = Math.max(1, galleryImgs.length);
+  document.getElementById('g-counter').textContent = (idx + 1) + '/' + total;
+  document.querySelectorAll('#g-dots .g-dot').forEach((d, i)=>d.classList.toggle('active', i === idx));
+  document.querySelectorAll('#g-thumbs .g-thumb').forEach((t, i)=>{
+    t.classList.toggle('active', i === idx);
+    if(i === idx && t.scrollIntoView){
+      try{ t.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' }); }catch(e){}
+    }
+  });
+}
+function goToSlide(idx){
+  if(!galleryImgs.length) return;
+  const total = galleryImgs.length;
+  galleryIdx = (idx + total) % total;
+  const track = document.getElementById('g-track');
+  track.scrollTo({ left: galleryIdx * track.clientWidth, behavior: 'smooth' });
+  updateGalleryUI(galleryIdx);
+}
+function moveSlide(dir){
+  goToSlide(galleryIdx + dir);
+}
 
+/* ══ Render chọn Màu / Size / Top Actions ══ */
 function renderColors(){
   const colors = PRODUCT.colors || [];
   document.getElementById('color-list').innerHTML = colors.map((c, i)=>{
@@ -789,14 +947,13 @@ function renderColors(){
       : `<span class="c-dot" style="background:${esc(c.hex||'#ccc')}"></span>`;
     return `<button type="button" class="c-chip${i===selColorIdx?' sel':''}" onclick="pickColor(${i})">${thumb}<span>${esc(c.name)}</span></button>`;
   }).join('');
-  document.getElementById('sel-color-name').textContent = (colors[selColorIdx] && colors[selColorIdx].name) || '';
+  document.getElementById('sel-color-name').textContent = getColorName(selColorIdx);
   renderGallery();
 }
 function pickColor(i){
   selColorIdx = i;
   renderColors();
-  renderItemsBox();
-  updateSummary();
+  renderAllOrderUI();
 }
 
 function renderSizes(){
@@ -810,17 +967,238 @@ function renderSizes(){
   document.getElementById('sel-size-name').textContent = selSize;
   const info = SIZE_TABLE[selSize];
   const det = document.getElementById('size-detail');
-  if(info){
-    det.innerHTML = `<span>Cân nặng: <strong>${info.w}</strong></span><span>Ngực: <strong>${info.b}</strong></span><span>Eo: <strong>${info.e}</strong></span><span>Mông: <strong>${info.m}</strong></span>`;
-  } else { det.innerHTML = ''; }
+  det.innerHTML = info
+    ? `<span>Cân nặng: <strong>${info.w}</strong></span><span>Ngực: <strong>${info.b}</strong></span><span>Eo: <strong>${info.e}</strong></span><span>Mông: <strong>${info.m}</strong></span>`
+    : '';
 }
 function pickSize(s){
   selSize = s;
   renderSizes();
-  renderItemsBox();
-  updateSummary();
+  renderAllOrderUI();
+}
+function chgTopQty(d){
+  topQty = Math.max(1, Math.min(20, topQty + d));
+  document.getElementById('top-qty').textContent = topQty;
+  document.getElementById('top-qty-minus').disabled = topQty <= 1;
+  if(cartItems.length === 0) renderAllOrderUI();
+}
+function addCurrentTopToCart(){
+  addOrMergeCartItem(selColorIdx, selSize, topQty);
+  const addedQty = topQty;
+  topQty = 1;
+  document.getElementById('top-qty').textContent = 1;
+  document.getElementById('top-qty-minus').disabled = true;
+  renderAllOrderUI();
+  const c = calcOrder();
+  toast(`✓ Đã thêm ${getColorName(selColorIdx)} · ${selSize} (x${addedQty})` + (c.ship === 0 ? ' · Freeship!' : ''));
+}
+function goToOrderForm(){
+  fireInitiateCheckout();
+  document.getElementById('order-form').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
+/* ══ Render Cart chuẩn Shopee + Freeship bar ══ */
+function renderCartList(){
+  const items = getEffectiveItems();
+  const isPreview = cartItems.length === 0;
+  const totalQty = items.reduce((s, it)=> s + it.qty, 0);
+  document.getElementById('items-count-lbl').textContent = totalQty + ' sản phẩm';
+
+  document.getElementById('sp-cart-list').innerHTML = items.map(it=>{
+    const thumb = getColorThumb(it.colorIdx, 160);
+    const cName = getColorName(it.colorIdx);
+    const linePrice = fmtVnd(PRODUCT.price * it.qty);
+    const canDel = !isPreview && cartItems.length > 1;
+    const itemArg = isPreview ? "'preview'" : it.id;
+    return `
+      <div class="sp-card">
+        <img class="sp-card-img" src="${esc(thumb)}" alt="${esc(cName)}">
+        <div class="sp-card-body">
+          <div class="sp-card-title">${esc(PRODUCT.name)}</div>
+          <button type="button" class="sp-var-btn" onclick="openEditVariant(${itemArg})">
+            <span>Phân loại: ${esc(cName)}, ${esc(it.size)}</span><b>▾</b>
+          </button>
+          <div class="sp-card-foot">
+            <span class="sp-card-price">${linePrice}</span>
+            <div class="sp-card-right">
+              <div class="qty-ctrl">
+                <button type="button" ${it.qty<=1?'disabled':''} onclick="chgCartItemQty(${itemArg},-1)">−</button>
+                <span>${it.qty}</span>
+                <button type="button" onclick="chgCartItemQty(${itemArg},1)">+</button>
+              </div>
+              ${canDel ? `<button type="button" class="sp-del-btn" aria-label="Xóa phân loại" onclick="removeCartItem(${it.id})">🗑</button>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Thanh Freeship
+  const c = calcOrder();
+  const cfg = getPricingConfig();
+  const banner = document.getElementById('fs-banner');
+  const txt = document.getElementById('fs-banner-txt');
+  const fill = document.getElementById('fs-bar-fill');
+  if(c.ship === 0){
+    banner.classList.add('unlocked');
+    txt.innerHTML = `<span>🎉 Đơn hàng đã được <strong>MIỄN PHÍ SHIP</strong> toàn quốc!</span><span>Tiết kiệm ${fmtVnd(cfg.shipFeeK)}</span>`;
+    fill.style.width = '100%';
+  } else {
+    banner.classList.remove('unlocked');
+    const needQty = Math.max(1, 2 - c.totalQty);
+    txt.innerHTML = `<span>🚚 Mua thêm <strong>${needQty} sản phẩm</strong> để được MIỄN PHÍ SHIP</span><span>-${fmtVnd(cfg.shipFeeK)}</span>`;
+    fill.style.width = Math.min(90, Math.round((c.totalQty / 2) * 100)) + '%';
+  }
+
+  // Gợi ý nhỏ ở đầu trang sau khi khách đã thêm vào đơn
+  const hint = document.getElementById('top-cart-hint');
+  if(cartItems.length > 0){
+    hint.className = 'top-cart-hint show' + (c.ship === 0 ? '' : ' warn');
+    hint.innerHTML = c.ship === 0
+      ? `✓ Đang có <strong>${c.totalQty} SP (${fmtVnd(c.sub)})</strong> trong đơn — đã <strong>MIỄN PHÍ SHIP</strong>! Chọn màu/size khác rồi bấm "Thêm vào đơn" nếu muốn lấy thêm.`
+      : `✓ Đang có <strong>${c.totalQty} SP</strong> trong đơn. Chọn thêm 1 màu/size khác ở trên rồi bấm <strong>"Thêm vào đơn"</strong> để được <strong>FREESHIP</strong>!`;
+  } else {
+    hint.className = 'top-cart-hint';
+    hint.innerHTML = '';
+  }
+}
+
+function chgCartItemQty(itemId, d){
+  if(itemId === 'preview'){
+    ensureCartInitialized();
+    const first = cartItems[0];
+    first.qty = Math.max(1, Math.min(20, first.qty + d));
+  } else {
+    const it = cartItems.find(x => x.id === itemId);
+    if(!it) return;
+    it.qty = Math.max(1, Math.min(20, it.qty + d));
+  }
+  renderAllOrderUI();
+}
+function removeCartItem(itemId){
+  if(cartItems.length <= 1) return;
+  cartItems = cartItems.filter(x => x.id !== itemId);
+  renderAllOrderUI();
+}
+
+/* ══ Shopee Variant Bottom Sheet ══ */
+function openEditVariant(itemId){
+  if(itemId === 'preview'){
+    vsState = { mode: 'edit-preview', editId: null, colorIdx: selColorIdx, size: selSize, qty: topQty };
+  } else {
+    const it = cartItems.find(x => x.id === itemId);
+    if(!it) return;
+    vsState = { mode: 'edit', editId: it.id, colorIdx: it.colorIdx, size: it.size, qty: it.qty };
+  }
+  showVariantSheet();
+}
+function openVariantSheet(mode){
+  fireInitiateCheckout();
+  const colors = PRODUCT.colors || [];
+  let defColor = selColorIdx;
+  if(mode === 'add' && colors.length > 1){
+    const usedColors = new Set(getEffectiveItems().map(it => it.colorIdx));
+    const unused = colors.findIndex((_, i) => !usedColors.has(i));
+    if(unused >= 0) defColor = unused;
+  }
+  vsState = { mode: 'add', editId: null, colorIdx: defColor, size: selSize, qty: 1 };
+  showVariantSheet();
+}
+function showVariantSheet(){
+  renderVariantSheet();
+  document.getElementById('vs-bg').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeVariantSheet(){
+  document.getElementById('vs-bg').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function renderVariantSheet(){
+  const colors = PRODUCT.colors || [];
+  const sizes = PRODUCT.sizes || ['L','XL','2XL','3XL','4XL','5XL'];
+  const cName = getColorName(vsState.colorIdx);
+
+  document.getElementById('vs-img').src = getColorThumb(vsState.colorIdx, 200);
+  document.getElementById('vs-price').textContent = fmtVnd(PRODUCT.price);
+  document.getElementById('vs-old').textContent = PRODUCT.old > PRODUCT.price ? fmtVnd(PRODUCT.old) : '';
+  document.getElementById('vs-chosen-txt').innerHTML = `Đang chọn: <strong>${esc(cName)} · Size ${esc(vsState.size)}</strong>`;
+
+  document.getElementById('vs-colors').innerHTML = colors.map((c, i)=>{
+    const thumb = (c.images && c.images[0])
+      ? `<img src="${esc(cldUrl(c.images[0], 100))}" alt="${esc(c.name)}">`
+      : `<span class="c-dot" style="background:${esc(c.hex||'#ccc')}"></span>`;
+    return `<button type="button" class="c-chip${i===vsState.colorIdx?' sel':''}" onclick="vsPickColor(${i})">${thumb}<span>${esc(c.name)}</span></button>`;
+  }).join('');
+
+  document.getElementById('vs-sizes').innerHTML = sizes.map(s=>{
+    const wt = SIZE_TABLE[s] ? SIZE_TABLE[s].w : '';
+    return `<button type="button" class="vs-sbtn${s===vsState.size?' sel':''}" onclick="vsPickSize('${esc(s)}')"><strong>${esc(s)}</strong><span>${esc(wt)}</span></button>`;
+  }).join('');
+
+  const info = SIZE_TABLE[vsState.size];
+  document.getElementById('vs-size-hint').innerHTML = info
+    ? `📏 Size <strong>${esc(vsState.size)}</strong>: ${info.w} · Ngực ${info.b} · Eo ${info.e} · Mông ${info.m}`
+    : '';
+
+  document.getElementById('vs-qty').textContent = vsState.qty;
+  document.getElementById('vs-qty-minus').disabled = vsState.qty <= 1;
+
+  const btn = document.getElementById('vs-submit');
+  if(vsState.mode === 'add'){
+    const afterQty = getTotalQty() + vsState.qty;
+    btn.textContent = afterQty >= 2
+      ? `Thêm vào đơn (${afterQty} SP · FREESHIP 🚚)`
+      : `Thêm vào đơn (${fmtVnd(PRODUCT.price * vsState.qty)})`;
+  } else {
+    btn.textContent = 'Lưu thay đổi phân loại';
+  }
+}
+function vsPickColor(i){ vsState.colorIdx = i; renderVariantSheet(); }
+function vsPickSize(s){ vsState.size = s; renderVariantSheet(); }
+function chgVsQty(d){
+  vsState.qty = Math.max(1, Math.min(20, vsState.qty + d));
+  renderVariantSheet();
+}
+function submitVariantSheet(){
+  if(vsState.mode === 'add'){
+    ensureCartInitialized(); // giữ nguyên sản phẩm đầu trước khi thêm SP tiếp theo
+    addOrMergeCartItem(vsState.colorIdx, vsState.size, vsState.qty);
+    closeVariantSheet();
+    renderAllOrderUI();
+    const c = calcOrder();
+    toast(`✓ Đã thêm ${getColorName(vsState.colorIdx)} · ${vsState.size}` + (c.ship === 0 ? ' · Freeship!' : ''));
+    return;
+  }
+  if(vsState.mode === 'edit-preview'){
+    selColorIdx = vsState.colorIdx;
+    selSize = vsState.size;
+    topQty = vsState.qty;
+    document.getElementById('top-qty').textContent = topQty;
+    document.getElementById('top-qty-minus').disabled = topQty <= 1;
+    renderColors();
+    renderSizes();
+    closeVariantSheet();
+    renderAllOrderUI();
+    return;
+  }
+  // edit existing item inside cartItems
+  const target = cartItems.find(x => x.id === vsState.editId);
+  if(target){
+    const dup = cartItems.find(x => x.id !== target.id && x.colorIdx === vsState.colorIdx && x.size === vsState.size);
+    if(dup){
+      dup.qty = Math.min(20, dup.qty + vsState.qty);
+      cartItems = cartItems.filter(x => x.id !== target.id);
+    } else {
+      target.colorIdx = vsState.colorIdx;
+      target.size = vsState.size;
+      target.qty = vsState.qty;
+    }
+  }
+  closeVariantSheet();
+  renderAllOrderUI();
+}
+
+/* ══ Reviews ══ */
 function renderReviews(){
   const sold = Math.max(0, Number(PRODUCT.sold || 0));
   const listEl = document.getElementById('rv-list');
@@ -874,95 +1252,11 @@ function renderReviews(){
   }).join('');
 }
 
-/* ══ Combo 1 SP / 2+ SP Freeship ══ */
-function selectPack(n){
-  fireInitiateCheckout();
-  if(n === 1){
-    qty1 = 1;
-    extraItems = [];
-  } else {
-    if(getTotalQty() < 2){
-      qty1 = 1;
-      const colors = PRODUCT.colors || [];
-      const nextColor = colors.length > 1 ? (selColorIdx + 1) % colors.length : selColorIdx;
-      extraItems.push({ colorIdx: nextColor, size: selSize });
-    }
-  }
-  renderItemsBox();
-  updateSummary();
-}
-function chgQty1(d){
-  qty1 = Math.max(1, Math.min(20, qty1 + d));
-  renderItemsBox();
-  updateSummary();
-}
-function addExtraItem(){
-  if(extraItems.length >= 9){ toast('Tối đa 10 dòng phân loại trong 1 đơn'); return; }
-  const colors = PRODUCT.colors || [];
-  const nextColor = colors.length > 1 ? (selColorIdx + extraItems.length + 1) % colors.length : selColorIdx;
-  extraItems.push({ colorIdx: nextColor, size: selSize });
-  renderItemsBox();
-  updateSummary();
-}
-function removeExtraItem(idx){
-  extraItems.splice(idx, 1);
-  renderItemsBox();
-  updateSummary();
-}
-function updateExtraItem(idx, field, val){
-  if(!extraItems[idx]) return;
-  extraItems[idx][field] = field === 'colorIdx' ? parseInt(val, 10) : val;
-  updateSummary();
-}
-
-function renderItemsBox(){
-  const colors = PRODUCT.colors || [];
-  const sizes = PRODUCT.sizes || ['L','XL','2XL','3XL','4XL','5XL'];
-  const c1Name = (colors[selColorIdx] && colors[selColorIdx].name) || 'Mặc định';
-
-  let html = `
-    <div class="item-row">
-      <div class="item-main-info">
-        <strong>Món 1: Màu ${esc(c1Name)} · Size ${esc(selSize)}</strong>
-        <span>Đổi màu/size ở mục 1 &amp; 2 phía trên</span>
-      </div>
-      <div class="qty-ctrl">
-        <button type="button" onclick="chgQty1(-1)">−</button>
-        <span>${qty1}</span>
-        <button type="button" onclick="chgQty1(1)">+</button>
-      </div>
-    </div>`;
-
-  extraItems.forEach((it, idx)=>{
-    const cOpts = colors.length
-      ? colors.map((c, ci)=>`<option value="${ci}"${ci===it.colorIdx?' selected':''}>${esc(c.name)}</option>`).join('')
-      : `<option value="0">Mặc định</option>`;
-    const sOpts = sizes.map(s=>`<option value="${esc(s)}"${s===it.size?' selected':''}>${esc(s)}</option>`).join('');
-    html += `
-      <div class="item-row">
-        <div class="item-extra-ctrl">
-          <select aria-label="Màu món ${idx+2}" onchange="updateExtraItem(${idx},'colorIdx',this.value)">${cOpts}</select>
-          <select aria-label="Size món ${idx+2}" onchange="updateExtraItem(${idx},'size',this.value)">${sOpts}</select>
-        </div>
-        <button type="button" class="item-del" aria-label="Xóa món" onclick="removeExtraItem(${idx})">×</button>
-      </div>`;
-  });
-
-  html += `<button type="button" class="add-extra-btn" onclick="addExtraItem()">+ Thêm màu / size khác ${getTotalQty() < 2 ? '(để được FREESHIP 🚚)' : '(vẫn FREESHIP)'}</button>`;
-  document.getElementById('items-box').innerHTML = html;
-
-  const totalQty = getTotalQty();
-  document.getElementById('pack-1').classList.toggle('sel', totalQty === 1);
-  document.getElementById('pack-2').classList.toggle('sel', totalQty >= 2);
-}
-
+/* ══ Tính tiền & Tóm tắt ══ */
 function toggleNote(){
-  const w = document.getElementById('note-wrap');
-  const b = document.getElementById('note-toggle-btn');
-  w.classList.remove('is-hidden');
-  b.classList.add('is-hidden');
+  document.getElementById('note-wrap').classList.remove('is-hidden');
+  document.getElementById('note-toggle-btn').classList.add('is-hidden');
 }
-
 function setPay(el, m){
   payMethod = m;
   document.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('sel'));
@@ -995,11 +1289,10 @@ function applyVoucher(){
   msg.style.color='var(--gr)'; msg.textContent='✓ Áp dụng: ' + (v.desc || v.code);
   updateSummary();
 }
-
 function calcOrder(){
   const cfg = getPricingConfig();
   const totalQty = getTotalQty();
-  const sub = PRODUCT.price * totalQty; // đơn vị nghìn đồng (k)
+  const sub = PRODUCT.price * totalQty;
   const ship = (totalQty >= 2 || sub >= cfg.freeFromK) ? 0 : cfg.shipFeeK;
   const prepayDisc = payMethod === 'bank' ? cfg.prepayK : 0;
   const vipDisc = isVip ? Math.round(sub * 0.1) : 0;
@@ -1012,25 +1305,6 @@ function calcOrder(){
   const total = Math.max(0, sub + ship - prepayDisc - vipDisc - voucherDisc);
   return { totalQty, sub, ship, prepayDisc, vipDisc, voucherDisc, total };
 }
-
-function buildItemsSummaryText(){
-  const colors = PRODUCT.colors || [];
-  const grouped = new Map();
-  const pushItem = (cIdx, sz, q)=>{
-    const cName = (colors[cIdx] && colors[cIdx].name) || '';
-    const key = `${cName}||${sz}`;
-    grouped.set(key, (grouped.get(key) || 0) + q);
-  };
-  pushItem(selColorIdx, selSize, qty1);
-  extraItems.forEach(it => pushItem(it.colorIdx, it.size, 1));
-  const parts = [];
-  grouped.forEach((q, key)=>{
-    const [cName, sz] = key.split('||');
-    parts.push(`${PRODUCT.name} (Size ${sz}${cName ? ', Màu '+cName : ''}) x${q}`);
-  });
-  return parts.join(' | ');
-}
-
 function updateSummary(){
   const c = calcOrder();
   const rows = [
@@ -1043,18 +1317,50 @@ function updateSummary(){
   rows.push(`<div class="sum-row tot"><span>Tổng thanh toán</span><span>${fmtVnd(c.total)}</span></div>`);
   document.getElementById('sum-box').innerHTML = rows.join('');
 
-  document.getElementById('sb-total-val').textContent = fmtVnd(c.total);
-  document.getElementById('sb-fs-tag').textContent = c.ship === 0 ? '✓ Miễn phí ship' : 'Mua 2 SP để Freeship';
+  document.getElementById('sb-badge').textContent = c.totalQty;
+  document.getElementById('sb-buy-title').textContent = stickyInOrderMode
+    ? (payMethod === 'bank' ? 'Quét mã VietQR' : 'Xác nhận đặt hàng')
+    : 'Mua ngay';
+  document.getElementById('sb-buy-sub').textContent = fmtVnd(c.total) + (c.ship === 0 ? ' · Freeship' : '');
   document.getElementById('btn-submit').textContent = payMethod === 'bank'
-    ? 'TIẾP TỤC QUÉT MÃ VIETQR →'
-    : 'XÁC NHẬN ĐẶT HÀNG';
+    ? `TIẾP TỤC QUÉT MÃ VIETQR · ${fmtVnd(c.total)}`
+    : `XÁC NHẬN ĐẶT HÀNG · ${fmtVnd(c.total)}`;
 }
-
+function renderAllOrderUI(){
+  renderCartList();
+  updateSummary();
+}
+function updateStickyMode(){
+  const rect = document.getElementById('order-form').getBoundingClientRect();
+  const inForm = rect.top <= window.innerHeight * 0.55;
+  if(inForm !== stickyInOrderMode){
+    stickyInOrderMode = inForm;
+    updateSummary();
+  }
+}
 function handleStickyBuy(){
-  fireInitiateCheckout();
-  document.getElementById('order-form').scrollIntoView({behavior:'smooth', block:'start'});
+  if(stickyInOrderMode){
+    submitOrder();
+  } else {
+    goToOrderForm();
+  }
 }
 
+/* ══ Gửi đơn & VietQR check tay ══ */
+function buildItemsSummaryText(){
+  const grouped = new Map();
+  getEffectiveItems().forEach(it=>{
+    const cName = getColorName(it.colorIdx);
+    const key = `${cName}||${it.size}`;
+    grouped.set(key, (grouped.get(key) || 0) + it.qty);
+  });
+  const parts = [];
+  grouped.forEach((q, key)=>{
+    const [cName, sz] = key.split('||');
+    parts.push(`${PRODUCT.name} (Size ${sz}${cName ? ', Màu '+cName : ''}) x${q}`);
+  });
+  return parts.join(' | ');
+}
 function buildPayload(code, c, payLabel, payStatus){
   const name = document.getElementById('f-name').value.trim();
   const phone = normPhone(document.getElementById('f-phone').value);
@@ -1084,7 +1390,6 @@ function buildPayload(code, c, payLabel, payStatus){
     fbclid: UTM_DATA.fbclid || ''
   };
 }
-
 async function postOrderToSheet(payload){
   const webhook = SETTINGS.sheet && SETTINGS.sheet.enabled && SETTINGS.sheet.webhookUrl;
   if(!webhook) return;
@@ -1094,42 +1399,38 @@ async function postOrderToSheet(payload){
     await fetch(webhook, { method:'POST', mode:'no-cors', body });
   }catch(e){ console.error(e); }
 }
-
 async function submitOrder(){
   const name = document.getElementById('f-name').value.trim();
   const phone = normPhone(document.getElementById('f-phone').value);
   const city = document.getElementById('f-city').value;
   const addr = document.getElementById('f-addr').value.trim();
 
-  if(!name){ toast('Vui lòng nhập họ tên'); document.getElementById('f-name').focus(); return; }
-  if(!/^0[35789]\d{8}$/.test(phone)){ toast('Số điện thoại chưa đúng (10 số)'); document.getElementById('f-phone').focus(); return; }
-  if(!city){ toast('Vui lòng chọn Tỉnh/Thành phố'); document.getElementById('f-city').focus(); return; }
-  if(!addr){ toast('Vui lòng nhập địa chỉ nhận hàng'); document.getElementById('f-addr').focus(); return; }
+  if(!name){ toast('Vui lòng nhập họ tên'); const el=document.getElementById('f-name'); el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); return; }
+  if(!/^0[35789]\d{8}$/.test(phone)){ toast('Số điện thoại chưa đúng (10 số)'); const el=document.getElementById('f-phone'); el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); return; }
+  if(!city){ toast('Vui lòng chọn Tỉnh/Thành phố'); const el=document.getElementById('f-city'); el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); return; }
+  if(!addr){ toast('Vui lòng nhập địa chỉ nhận hàng'); const el=document.getElementById('f-addr'); el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); return; }
 
   const c = calcOrder();
   curOrderCode = 'MUM' + String(Math.floor(10000 + Math.random() * 90000));
 
   if(payMethod === 'bank'){
-    // Luồng cũ: mở mã VietQR trước, khách bấm "Tôi đã chuyển khoản" mới đổ đơn về Sheet
     pendingBankOrder = { code: curOrderCode, c };
     fireAddPaymentInfo(c);
     openQrModal(curOrderCode, c.total * 1000);
     return;
   }
 
-  // COD: gửi đơn ngay và bắn Purchase
   const btn = document.getElementById('btn-submit');
   btn.disabled = true; btn.textContent = 'Đang gửi đơn hàng...';
   const payload = buildPayload(curOrderCode, c, 'COD', 'Chờ xác nhận');
   await postOrderToSheet(payload);
   firePurchase(curOrderCode, c);
-  btn.disabled = false; btn.textContent = 'XÁC NHẬN ĐẶT HÀNG';
+  btn.disabled = false; updateSummary();
   showSuccess(
     'Đặt hàng thành công!',
     `Mã đơn <strong>${esc(curOrderCode)}</strong> (${c.totalQty} sản phẩm · ${fmtVnd(c.total)}) đã được ghi nhận. Mũm Big Size sẽ gọi xác nhận và giao hàng sớm nhất!`
   );
 }
-
 function openQrModal(code, amountVnd){
   const bank = SETTINGS.bank || {bankId:'TCB', bankName:'TECHCOMBANK', accountNo:'2009222222', accountName:'HOANG THI HANH'};
   const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bank.bankId||'TCB')}-${encodeURIComponent(bank.accountNo)}-compact2.png?amount=${amountVnd}&addInfo=${encodeURIComponent(code)}&accountName=${encodeURIComponent(bank.accountName)}`;
@@ -1145,11 +1446,9 @@ function openQrModal(code, amountVnd){
   btn.disabled = false; btn.textContent = '✓ TÔI ĐÃ CHUYỂN KHOẢN';
   document.getElementById('qr-modal').classList.add('show');
 }
-
 function closeQrModal(){
   document.getElementById('qr-modal').classList.remove('show');
 }
-
 function downloadQr(){
   const url = document.getElementById('qr-img').src;
   const a = document.createElement('a');
@@ -1160,7 +1459,6 @@ function downloadQr(){
   a.click();
   toast('Nếu máy không tự tải, chạm giữ vào ảnh QR để lưu nhé!');
 }
-
 async function confirmBankTransfer(){
   if(!pendingBankOrder) return;
   const btn = document.getElementById('qr-confirm-btn');
@@ -1176,11 +1474,72 @@ async function confirmBankTransfer(){
     `Mã đơn <strong>${esc(code)}</strong> (${c.totalQty} sản phẩm · ${fmtVnd(c.total)}) đã gửi về shop. Mũm Big Size sẽ kiểm tra chuyển khoản và xác nhận đơn cho bạn trong ít phút!`
   );
 }
-
 function showSuccess(title, htmlDesc){
   document.getElementById('ok-title').textContent = title;
   document.getElementById('ok-desc').innerHTML = htmlDesc;
   document.getElementById('ok-modal').classList.add('show');
+}
+
+function init(){
+  applyUrlVariants();
+
+  if(SHOW_CHAT_BUTTONS){
+    const zalo = (SETTINGS.shop && SETTINGS.shop.zalo) || '0868488884';
+    const zUrl = zalo.startsWith('http') ? zalo : 'https://zalo.me/' + zalo.replace(/\D/g,'');
+    document.getElementById('zalo-top-btn').href = zUrl;
+    document.getElementById('zalo-bot-btn').href = zUrl;
+    document.getElementById('hdr-fs-chip').classList.add('is-hidden');
+    document.querySelectorAll('[data-chat="1"]').forEach(el => el.classList.remove('is-hidden'));
+  }
+
+  const cfg = getPricingConfig();
+  document.getElementById('prepay-badge').textContent = 'Giảm ' + fmtVnd(cfg.prepayK);
+
+  document.getElementById('p-name').textContent = PRODUCT.name;
+  document.getElementById('p-price').textContent = fmtVnd(PRODUCT.price);
+  if(PRODUCT.old > PRODUCT.price){
+    const disc = Math.round((1 - PRODUCT.price / PRODUCT.old) * 100);
+    document.getElementById('p-old').textContent = fmtVnd(PRODUCT.old);
+    document.getElementById('p-save').textContent = 'Tiết kiệm ' + fmtVnd(PRODUCT.old - PRODUCT.price);
+    const b = document.getElementById('g-badge');
+    b.textContent = 'SALE -' + disc + '%'; b.style.display = 'inline-block';
+  }
+  const rating = getRating(PRODUCT);
+  document.getElementById('p-rating').textContent = rating.toFixed(1);
+  document.getElementById('rv-big').textContent = rating.toFixed(1);
+  document.getElementById('p-sold').textContent = 'Đã bán ' + (PRODUCT.sold || 0).toLocaleString('vi-VN');
+  document.getElementById('p-desc').textContent = PRODUCT.desc || 'Thiết kế riêng cho nàng bigsize 50–130kg, form chuẩn che khuyết điểm, chất vải mềm đẹp thoải mái cả ngày.';
+
+  document.getElementById('f-city').innerHTML = '<option value="">-- Chọn tỉnh / thành phố --</option>' +
+    PROVINCES.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
+
+  document.getElementById('sz-tbl-body').innerHTML = Object.keys(SIZE_TABLE).map(s=>{
+    const r = SIZE_TABLE[s];
+    return `<tr><td><strong>${s}</strong></td><td>${r.w}</td><td>${r.b}</td><td>${r.e}</td><td>${r.m}</td></tr>`;
+  }).join('');
+
+  ['f-name','f-phone','f-city','f-addr'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('focus', fireInitiateCheckout, { once: true });
+  });
+
+  document.getElementById('top-qty-minus').disabled = true;
+  renderColors();
+  renderSizes();
+  renderReviews();
+  renderAllOrderUI();
+  updateStickyMode();
+  window.addEventListener('scroll', updateStickyMode, { passive: true });
+
+  trackPixel('ViewContent', {
+    content_type: 'product',
+    content_ids: [String(PRODUCT.id)],
+    content_name: PRODUCT.name,
+    content_category: PRODUCT.cat || '',
+    contents: [{ id: String(PRODUCT.id), quantity: 1 }],
+    value: (PRODUCT.price || 0) * 1000,
+    currency: 'VND'
+  });
 }
 
 init();
