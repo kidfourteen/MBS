@@ -1,0 +1,34 @@
+name: Build Product Landing Pages
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "products.json"
+      - "settings.json"
+      - "vouchers.json"
+      - "vip.json"
+      - "templates/lp.html"
+      - "scripts/build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate landing pages & feed.csv
+        run: python scripts/build.py
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add p/ feed.csv sitemap.xml
+          git diff --staged --quiet || git commit -m "chore: auto-build landing pages & feed.csv"
+          git push
