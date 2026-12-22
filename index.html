@@ -3697,10 +3697,13 @@ if (document.readyState === 'loading') {
 
 
 /* ═══ Facebook Pixel + GA4 helpers ═══ */
-function trackEvent(eventName, params) {
+function trackEvent(eventName, params, opts) {
   params = params || {};
   if (typeof fbq !== 'undefined') {
-    try { fbq('track', eventName, params); } catch(e) { console.warn('FB Pixel error:', e); }
+    try {
+      if (opts) fbq('track', eventName, params, opts);
+      else fbq('track', eventName, params);
+    } catch(e) { console.warn('FB Pixel error:', e); }
   }
   if (typeof gtag !== 'undefined') {
     try { gtag('event', eventName, params); } catch(e) {}
