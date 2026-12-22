@@ -5029,7 +5029,7 @@ function renderShop(){
         ${imgHtml}
         ${navArrows}
         ${colorBadgeHtml}
-        <button class="like-btn" onclick="event.stopPropagation();this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</button> <span class="sold-tag">Đã bán ${p.sold>=1000?(p.sold/1000).toFixed(1)+'k':p.sold}</span>
+        <span class="sold-tag">Đã bán ${p.sold>=1000?(p.sold/1000).toFixed(1)+'k':p.sold}</span>
         ${dotsHtml}
       </div> <div class="prod-info"> <div class="prod-name">${p.name}</div> <div><span class="prod-price">${formatVND(p.price)}đ</span><span class="prod-old">${formatVND(p.old)}đ</span></div> <div class="prod-sizes">${formatSizeRange(p.sizes)}</div> <div style="display:flex;align-items:center;gap:4px"><span class="stars">★★★★★</span><span style="font-size:11px;color:var(--light)">${genProductRating(p).toFixed(1)}</span></div> <button class="add-btn" onclick="event.stopPropagation();quickAdd(${p.id})">+ Thêm vào giỏ hàng</button> </div> </div>`;
   }).join('');
