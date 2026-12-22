@@ -1,19 +1,22 @@
 {
   "shop": {
+    "website": "https://mumbigsize.com",
     "zalo": "0868488884",
-    "fb": "https://www.facebook.com/mumbigsize.top/",
+    "fb": "https://www.facebook.com/mumbigsize.com/",
     "fbPageId": "226224323910922",
-    "fbPixelId": "",
+    "fbPixelId": "26769352792742346",
     "fbCatalogEnabled": true
   },
   "shopInfo": {
-    "name": "Mũm",
+    "name": "Mũm Big Size",
     "phone": "0868488884",
-    "address": "Mumbigsize.com",
+    "address": "mumbigsize.com",
     "shipFee": 30000,
-    "freeFrom": 500000
+    "freeFrom": 500000,
+    "prepayDiscount": 30000
   },
   "bank": {
+    "bankId": "TCB",
     "bankName": "TECHCOMBANK",
     "accountNo": "2009222222",
     "accountName": "HOANG THI HANH"
@@ -21,11 +24,5 @@
   "sheet": {
     "webhookUrl": "https://script.google.com/macros/s/AKfycbys-H0sh0cLqFPTlZ5zDpPeTp2joWQFP9UNvMUu4gTgtLTZqhU3AGoaHDQMquQawnAzJg/exec",
     "enabled": true
-  },
-  "telegram": {
-    "token": "8795364117:AAEl18Ht74P7Zs8FWd_7-WVsgJxpuhY6yxQ",
-    "chatId": "-1003747002472",
-    "enabled": true
-  },
-  "_updatedAt": "2026-06-17T04:56:19.633Z"
+  }
 }
