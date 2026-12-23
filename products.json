@@ -61,7 +61,7 @@
       "sale"
     ],
     "desc": "Hàng 2 lớp, thiết kế có mũ trùm rộng tiện lợi.\nChất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
-    "topBanner": true
+    "topBanner": false
   },
   {
     "id": 1777800986108,
@@ -108,7 +108,9 @@
     "status": "on",
     "sold": 2551,
     "tags": [
-      "sale"
+      "sale",
+      "hot",
+      "mới về"
     ],
     "desc": "Thiết kế không mũ gọn gàng, cổ cao che nắng vùng gáy cực tiện khi đội mũ bảo hiểm.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nCông nghệ dệt SUNSTOP dòng COOL-AIR chống tia UV và ngăn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, form chuẩn bigsize S–7XL (40–130kg), không xù lông, không bai nhão hay phai màu khi giặt máy.",
     "topBanner": true
@@ -374,7 +376,8 @@
     "status": "on",
     "sold": 97,
     "tags": [
-      "sale"
+      "sale",
+      "hot"
     ],
     "desc": "Thiết kế dáng dài toàn thân có mũ, che nắng kín từ đầu tới chân.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": true
