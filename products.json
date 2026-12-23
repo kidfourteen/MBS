@@ -762,5 +762,64 @@
     ],
     "desc": "🌟 HÀNG QCCC: Chuẩn từng đường kim, khóa kéo êm, form chuẩn.\n🧶 NỈ HÀN CAO CẤP: Dày dặn giữ nhiệt đỉnh cao, mềm mịn, BAO KHÔNG XÙ.\n✨ Hack dáng, che khuyết điểm cực khéo.\n🧢 MŨ TRÙM SÂU: Che kín gió rét, đeo tai nghe cực thoải mái.",
     "topBanner": true
+  },
+  {
+    "id": 1798004850924,
+    "name": "Zip Hoodie Nỉ Hàn Lông Cáo 2026 - D2",
+    "price": 299,
+    "old": 499,
+    "emoji": "👗",
+    "cat": "hoodie",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
+    "colors": [
+      {
+        "name": "Xanh navy",
+        "hex": "#1E3A5F",
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004782/mum-bigsize/l2oylrhtl7wz4u2v6f5u.webp",
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004785/mum-bigsize/m7nubebwecdppafr8tin.webp",
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004787/mum-bigsize/bedowaumajknbdi001pv.webp",
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004789/mum-bigsize/fmvwjhxwxehve6l4wlrp.webp"
+        ]
+      },
+      {
+        "name": "Xám",
+        "hex": "#B8B8B8",
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004815/mum-bigsize/mlgp4vsaxbkob71ggmud.webp",
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004818/mum-bigsize/xgaoqydnzmnbnts5qczl.webp"
+        ]
+      },
+      {
+        "name": "Xám đậm",
+        "hex": "#555555",
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004842/mum-bigsize/jezrd1ggprrhfsrkky1f.webp"
+        ]
+      },
+      {
+        "name": "Đen",
+        "hex": "#1A1A1A",
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798004847/mum-bigsize/lizvihfrd1o6krfhokcz.webp"
+        ]
+      }
+    ],
+    "status": "on",
+    "sold": 10222,
+    "tags": [],
+    "desc": "🌟 HÀNG QCCC: Chuẩn từng đường kim, khóa kéo êm, form chuẩn.\n🧶 NỈ HÀN CAO CẤP: Dày dặn giữ nhiệt đỉnh cao, mềm mịn, BAO KHÔNG XÙ.\n✨ Hack dáng, che khuyết điểm cực khéo.\n🧢 MŨ TRÙM SÂU: Che kín gió rét, đeo tai nghe cực thoải mái.",
+    "topBanner": true
   }
 ]
