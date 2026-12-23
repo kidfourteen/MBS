@@ -148,11 +148,9 @@
     ],
     "status": "on",
     "sold": 290,
-    "tags": [
-      "hot"
-    ],
+    "tags": [],
     "desc": "Mẫu B20 không mũ màu xanh mint dịu mắt, tôn da và cực kỳ gọn gàng khi đi xe máy.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nCông nghệ dệt SUNSTOP dòng COOL-AIR chống tia UV và ngăn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, form bigsize chuẩn S–7XL (40–130kg), không xù lông, không bai nhão khi giặt máy.",
-    "topBanner": true
+    "topBanner": false
   },
   {
     "id": 1778313430328,
