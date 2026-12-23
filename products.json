@@ -6,37 +6,60 @@
     "old": 349,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Hồng",
         "hex": "#F8C8DC",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777520094/mum-bigsize/zxg6lucbswgn4xmacqjx.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777520094/mum-bigsize/zxg6lucbswgn4xmacqjx.webp"
+        ]
       },
       {
         "name": "Đen",
         "hex": "#1A1A1A",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777520115/mum-bigsize/c5s5npzigjtpmucymbfb.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777520115/mum-bigsize/c5s5npzigjtpmucymbfb.webp"
+        ]
       },
       {
         "name": "Xanh ngọc",
         "hex": "#A8DDD3",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777520109/mum-bigsize/atfhrgywm8xls3aieb0l.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777520109/mum-bigsize/atfhrgywm8xls3aieb0l.webp"
+        ]
       },
       {
         "name": "Xám",
         "hex": "#B8B8B8",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777538034/mum-bigsize/wi6ope2ejm0iqr8ifo7g.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777538034/mum-bigsize/wi6ope2ejm0iqr8ifo7g.webp"
+        ]
       },
       {
         "name": "Xanh than",
         "hex": "#2C3E50",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777772376/mum-bigsize/im8aacajmwwg3or9ubfc.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777772376/mum-bigsize/im8aacajmwwg3or9ubfc.webp"
+        ]
       }
     ],
     "status": "on",
     "sold": 15,
-    "tags": ["sale", "hot"],
+    "tags": [
+      "sale"
+    ],
     "desc": "Hàng 2 lớp, thiết kế có mũ trùm rộng tiện lợi.\nChất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": true
   },
@@ -47,27 +70,48 @@
     "old": 350,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xám",
         "hex": "#B8B8B8",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777800935/mum-bigsize/rl60pxwa3usz050ytzfl.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777800935/mum-bigsize/rl60pxwa3usz050ytzfl.webp"
+        ]
       },
       {
         "name": "Hồng",
         "hex": "#F8C8DC",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777800940/mum-bigsize/hf5cplb38nnas74rodrt.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777800940/mum-bigsize/hf5cplb38nnas74rodrt.webp"
+        ]
       },
       {
         "name": "Đen",
         "hex": "#1A1A1A",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1777800944/mum-bigsize/is9t7ydgpzzuw3yvagao.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1777800944/mum-bigsize/is9t7ydgpzzuw3yvagao.webp"
+        ]
       }
     ],
     "status": "on",
     "sold": 2551,
-    "tags": ["sale", "hot", "mới về"],
+    "tags": [
+      "sale",
+      "hot",
+      "mới về"
+    ],
     "desc": "Thiết kế không mũ gọn gàng, cổ cao che nắng vùng gáy cực tiện khi đội mũ bảo hiểm.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nCông nghệ dệt SUNSTOP dòng COOL-AIR chống tia UV và ngăn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, form chuẩn bigsize S–7XL (40–130kg), không xù lông, không bai nhão hay phai màu khi giặt máy.",
     "topBanner": true
   },
@@ -78,7 +122,18 @@
     "old": 399,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xanh mint",
@@ -93,7 +148,9 @@
     ],
     "status": "on",
     "sold": 290,
-    "tags": ["hot"],
+    "tags": [
+      "hot"
+    ],
     "desc": "Mẫu B20 không mũ màu xanh mint dịu mắt, tôn da và cực kỳ gọn gàng khi đi xe máy.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nCông nghệ dệt SUNSTOP dòng COOL-AIR chống tia UV và ngăn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, form bigsize chuẩn S–7XL (40–130kg), không xù lông, không bai nhão khi giặt máy.",
     "topBanner": true
   },
@@ -104,7 +161,18 @@
     "old": 349,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Đen",
@@ -119,7 +187,9 @@
     ],
     "status": "on",
     "sold": 552,
-    "tags": ["hot"],
+    "tags": [
+      "hot"
+    ],
     "desc": "Mẫu B21 không mũ màu đen basic dễ phối đồ, tạo hiệu ứng thon gọn dáng.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nCông nghệ dệt SUNSTOP dòng COOL-AIR chống tia UV và ngăn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, form bigsize chuẩn S–7XL (40–130kg), không xù lông, không bai nhão hay phai màu khi giặt máy.",
     "topBanner": true
   },
@@ -130,7 +200,18 @@
     "old": 399,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xanh than",
@@ -145,7 +226,9 @@
     ],
     "status": "on",
     "sold": 55,
-    "tags": ["hot"],
+    "tags": [
+      "hot"
+    ],
     "desc": "Mẫu B22 không mũ màu xanh than sang trọng, sạch sẽ và tôn da.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nCông nghệ dệt SUNSTOP dòng COOL-AIR chống tia UV và ngăn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, form bigsize chuẩn S–7XL (40–130kg), không xù lông, không bai nhão hay phai màu khi giặt máy.",
     "topBanner": true
   },
@@ -156,7 +239,18 @@
     "old": 349,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xanh rêu",
@@ -171,7 +265,9 @@
     ],
     "status": "on",
     "sold": 154,
-    "tags": ["hot"],
+    "tags": [
+      "hot"
+    ],
     "desc": "Hàng 2 lớp, thiết kế có mũ trùm rộng tiện lợi.\nChất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": true
   },
@@ -182,7 +278,18 @@
     "old": 348,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Đen",
@@ -211,7 +318,9 @@
     ],
     "status": "on",
     "sold": 205,
-    "tags": ["hot"],
+    "tags": [
+      "hot"
+    ],
     "desc": "Hàng 2 lớp, thiết kế có mũ trùm rộng tiện lợi.\nChất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": true
   },
@@ -222,32 +331,54 @@
     "old": 499,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xanh lá",
         "hex": "#388E3C",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562190/mum-bigsize/j1cfyahy5qfa5ricpvxe.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562190/mum-bigsize/j1cfyahy5qfa5ricpvxe.webp"
+        ]
       },
       {
         "name": "Xám",
         "hex": "#B8B8B8",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562281/mum-bigsize/vanskxxc9seppboufjye.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562281/mum-bigsize/vanskxxc9seppboufjye.webp"
+        ]
       },
       {
         "name": "Đen",
         "hex": "#1A1A1A",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562315/mum-bigsize/clpp8guvhmmlwfs2z3o9.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562315/mum-bigsize/clpp8guvhmmlwfs2z3o9.webp"
+        ]
       },
       {
         "name": "Xanh than",
         "hex": "#2C3E50",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562327/mum-bigsize/ve8grpiu4kahpxibehpr.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1778562327/mum-bigsize/ve8grpiu4kahpxibehpr.webp"
+        ]
       }
     ],
     "status": "on",
     "sold": 97,
-    "tags": ["sale", "hot"],
+    "tags": [
+      "sale",
+      "hot"
+    ],
     "desc": "Thiết kế dáng dài toàn thân có mũ, che nắng kín từ đầu tới chân.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": true
   },
@@ -258,7 +389,18 @@
     "old": 399,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xám",
@@ -287,7 +429,10 @@
     ],
     "status": "on",
     "sold": 187,
-    "tags": ["sale", "hot"],
+    "tags": [
+      "sale",
+      "hot"
+    ],
     "desc": "Thiết kế dáng xòe chữ A kiểu Peplum khéo léo che bụng dưới và tôn vòng eo.\nHàng 2 lớp, chất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": false
   },
@@ -298,7 +443,18 @@
     "old": 349,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Đen",
@@ -312,7 +468,10 @@
     ],
     "status": "on",
     "sold": 176,
-    "tags": ["sale", "hot"],
+    "tags": [
+      "sale",
+      "hot"
+    ],
     "desc": "Hàng 2 lớp, thiết kế có mũ trùm rộng tiện lợi.\nChất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": false
   },
@@ -323,7 +482,18 @@
     "old": 499,
     "emoji": "👗",
     "cat": "chan-vay",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xám đậm",
@@ -355,22 +525,39 @@
     "old": 399,
     "emoji": "👗",
     "cat": "tshirt",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xám",
         "hex": "#B8B8B8",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1778832889/mum-bigsize/nmpxvv3aopt201zrsh2z.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1778832889/mum-bigsize/nmpxvv3aopt201zrsh2z.webp"
+        ]
       },
       {
         "name": "Kem",
         "hex": "#FAF3E0",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1778832901/mum-bigsize/trc3w2wku6sembznycma.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1778832901/mum-bigsize/trc3w2wku6sembznycma.webp"
+        ]
       },
       {
         "name": "Xám đậm",
         "hex": "#555555",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1778832930/mum-bigsize/casd2plv6pzkd6ooptbp.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1778832930/mum-bigsize/casd2plv6pzkd6ooptbp.webp"
+        ]
       }
     ],
     "status": "on",
@@ -386,7 +573,18 @@
     "old": 399,
     "emoji": "👗",
     "cat": "ao-chong-nang",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xám",
@@ -410,7 +608,9 @@
       {
         "name": "Đen",
         "hex": "#1A1A1A",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1779422461/mum-bigsize/zdbpn032ttlahbhgvihf.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1779422461/mum-bigsize/zdbpn032ttlahbhgvihf.webp"
+        ]
       },
       {
         "name": "Hồng pastel",
@@ -432,7 +632,10 @@
     ],
     "status": "on",
     "sold": 1500,
-    "tags": ["sale", "hot"],
+    "tags": [
+      "sale",
+      "hot"
+    ],
     "desc": "Hàng 2 lớp, thiết kế dáng ngắn năng động có mũ trùm rộng.\nChất thun băng lạnh Hàn MỀM - MỊN - MÁT TAY.\nĐược dệt bằng công nghệ SUNSTOP dòng COOL-AIR có khả năng chống tia UV và ngăn chặn bức xạ nhiệt mạnh.\nCo giãn 4 chiều, không bị xù lông, bai nhão hay phai màu ngay cả khi giặt máy chế độ nhanh hay giặt nước nóng.",
     "topBanner": false
   },
@@ -443,7 +646,18 @@
     "old": 499,
     "emoji": "👗",
     "cat": "ao-khoac-dong",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Xanh than",
@@ -465,7 +679,9 @@
       {
         "name": "Xám đậm",
         "hex": "#555555",
-        "images": ["https://res.cloudinary.com/dwnqwmxob/image/upload/v1794284146/mum-bigsize/bqku6l4xlbgrwdy7i9sk.webp"]
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1794284146/mum-bigsize/bqku6l4xlbgrwdy7i9sk.webp"
+        ]
       },
       {
         "name": "Đen",
@@ -478,7 +694,11 @@
     ],
     "status": "on",
     "sold": 1200,
-    "tags": ["sale", "hot", "mới về"],
+    "tags": [
+      "sale",
+      "hot",
+      "mới về"
+    ],
     "desc": "🌟 HÀNG QCCC: Chuẩn từng đường kim, khóa kéo êm, form chuẩn.\n🧶 NỈ HÀN CAO CẤP: Dày dặn giữ nhiệt đỉnh cao, mềm mịn, BAO KHÔNG XÙ.\n✨ Hack dáng, che khuyết điểm cực khéo.\n🧢 MŨ TRÙM SÂU: Che kín gió rét, đeo tai nghe cực thoải mái.",
     "topBanner": true
   },
@@ -489,7 +709,18 @@
     "old": 499,
     "emoji": "👗",
     "cat": "ao-khoac-dong",
-    "sizes": ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
     "colors": [
       {
         "name": "Đỏ đô",
@@ -526,7 +757,11 @@
     ],
     "status": "on",
     "sold": 1200,
-    "tags": ["sale", "hot", "mới về"],
+    "tags": [
+      "sale",
+      "hot",
+      "mới về"
+    ],
     "desc": "🌟 HÀNG QCCC: Chuẩn từng đường kim, khóa kéo êm, form chuẩn.\n🧶 NỈ HÀN CAO CẤP: Dày dặn giữ nhiệt đỉnh cao, mềm mịn, BAO KHÔNG XÙ.\n✨ Hack dáng, che khuyết điểm cực khéo.\n🧢 MŨ TRÙM SÂU: Che kín gió rét, đeo tai nghe cực thoải mái.",
     "topBanner": true
   }
