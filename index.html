@@ -7394,5 +7394,121 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- Cart Toast -->
 <div class="cart-toast" id="cart-toast"> <div class="cart-toast-img" id="cart-toast-img"><span>🛒</span></div> <div class="cart-toast-info"> <div class="cart-toast-name" id="cart-toast-name">Sản phẩm</div> <div class="cart-toast-sub" id="cart-toast-sub">Đã thêm vào giỏ hàng ✓</div> </div> <button class="cart-toast-btn" onclick="hideCartToast();openCart()">Xem giỏ →</button>
 </div>
+  <!-- ═══ THEME NOEL 2026 (Bật/tắt bằng ENABLE_NOEL) ═══ -->
+<style id="noel-theme-css">
+body.theme-noel {
+  --pk: #C62828;
+  --pk-d: #8E0000;
+  --pk-l: #FFF3F2;
+  --pk-b: #F5C2C0;
+  --pu: #1B5E20;
+  --pu-l: #EBF5EC;
+  --pu-d: #0F3D14;
+  --bg: #FFFBF7;
+  --bg2: #FFF6F0;
+  --border: #F2DFDC;
+  --grad: linear-gradient(135deg, #D32F2F 0%, #9A0007 100%);
+  --grad2: linear-gradient(135deg, #C62828 0%, #1B5E20 100%);
+  --grad-l: linear-gradient(135deg, #FFF0EE 0%, #EDF7EE 100%);
+}
+
+/* Dải đèn Noel mảnh trên cùng header */
+body.theme-noel .pc-header::after,
+body.theme-noel .lp-head::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #D32F2F 0 18px,
+    #F9A825 18px 36px,
+    #2E7D32 36px 54px
+  );
+  opacity: .9;
+  pointer-events: none;
+}
+
+/* Nền Hero ấm áp tông Giáng Sinh */
+body.theme-noel .hero {
+  background: linear-gradient(115deg, #FFFDF9 0%, #FFEBEA 52%, #E9F5EB 100%) !important;
+}
+body.theme-noel .hero-inner h1,
+body.theme-noel .hero-h1 {
+  background: linear-gradient(135deg, #8E0000 0%, #D32F2F 55%, #1B5E20 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Thanh chạy chữ & nút nổi bật */
+body.theme-noel .marquee-wrap {
+  background: linear-gradient(90deg, #B71C1C 0%, #1B5E20 50%, #B71C1C 100%) !important;
+}
+body.theme-noel .g-badge,
+body.theme-noel .disc-badge {
+  background: #C62828 !important;
+}
+body.theme-noel .top-banner-tag {
+  background: linear-gradient(135deg, #D32F2F 0%, #F9A825 100%) !important;
+}
+
+/* Hiệu ứng tuyết rơi siêu nhẹ, không cản click */
+#noel-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+.noel-flake {
+  position: absolute;
+  top: -12px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 4px rgba(198, 40, 40, 0.25);
+  user-select: none;
+  will-change: transform;
+  animation: noelFall linear infinite;
+}
+@keyframes noelFall {
+  0%   { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.9; }
+  90%  { opacity: 0.85; }
+  100% { transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(360deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #noel-snow-layer { display: none !important; }
+}
+</style>
+
+<script>
+(function(){
+  var ENABLE_NOEL = true; // Đổi thành false khi muốn tắt theme Noel
+  if (!ENABLE_NOEL) return;
+
+  document.body.classList.add('theme-noel');
+
+  // Tạo 18 bông tuyết rơi nhẹ (tối ưu pin & mượt trên mobile)
+  var layer = document.createElement('div');
+  layer.id = 'noel-snow-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  var count = window.innerWidth < 768 ? 12 : 20;
+  var chars = ['❄', '❅', '•'];
+
+  for (var i = 0; i < count; i++) {
+    var f = document.createElement('span');
+    f.className = 'noel-flake';
+    f.textContent = chars[i % chars.length];
+    f.style.left = (Math.random() * 100).toFixed(1) + 'vw';
+    f.style.fontSize = (10 + Math.random() * 10).toFixed(0) + 'px';
+    f.style.setProperty('--drift', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
+    f.style.animationDuration = (7 + Math.random() * 7).toFixed(1) + 's';
+    f.style.animationDelay = (-Math.random() * 10).toFixed(1) + 's';
+    layer.appendChild(f);
+  }
+  document.body.appendChild(layer);
+})();
+</script>
+<!-- ═══ END THEME NOEL ═══ -->
 </body>
 </html>
