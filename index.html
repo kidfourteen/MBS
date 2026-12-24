@@ -5121,8 +5121,10 @@ function openDetail(id){
   pdpRenderGallery(p, 0);
 
   // Sizes
-  document.getElementById('pdp-sizes').innerHTML=p.sizes.map(s=>
-    `<div class="pdp-sopt${s===pdpCurSize?' sel':''}" onclick="pdpSelSz(this,'${s}')">${s}</div>`).join('');
+ document.getElementById('pdp-sizes').innerHTML = p.sizes.map(s => {
+  const wt = (SIZE_TABLE[s] && SIZE_TABLE[s].weight) ? SIZE_TABLE[s].weight.replace(/\s+/g,'') : '';
+  return `<button type="button" class="pdp-sopt${s===pdpCurSize?' sel':''}" onclick="pdpSelSz(this,'${s}')"><strong>${s}</strong><span>${wt}</span></button>`;
+}).join('');
   // Tự hiện size info cho size mặc định (size đầu tiên)
   renderSizeInfo(pdpCurSize);
 
