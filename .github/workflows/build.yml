@@ -8,6 +8,7 @@ on:
       - "settings.json"
       - "vouchers.json"
       - "vip.json"
+      - "testimonials.json"
       - "templates/lp.html"
       - "scripts/build.py"
   workflow_dispatch:
