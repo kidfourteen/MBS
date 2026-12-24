@@ -1,12 +1,10 @@
 {
   "shop": {
-    "website": "https://mumbigsize.com",
     "zalo": "0868488884",
     "fb": "https://www.facebook.com/mumbigsize.com/",
     "fbPageId": "226224323910922",
     "fbPixelId": "26769352792742346",
-    "fbCatalogEnabled": false,
-    "showChatButtons": false
+    "fbCatalogEnabled": false
   },
   "shopInfo": {
     "name": "Mũm Big Size",
@@ -25,5 +23,6 @@
   "sheet": {
     "webhookUrl": "https://script.google.com/macros/s/AKfycbys-H0sh0cLqFPTlZ5zDpPeTp2joWQFP9UNvMUu4gTgtLTZqhU3AGoaHDQMquQawnAzJg/exec",
     "enabled": true
-  }
+  },
+  "_updatedAt": "2026-12-24T14:46:20.167Z"
 }
