@@ -71,18 +71,17 @@ button{font-family:var(--font)}
 .lp-fs-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--gr);background:var(--gr-l);padding:5px 10px;border-radius:14px;white-space:nowrap}
 .lp-zalo-top{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:var(--zl);padding:6px 11px;border-radius:20px}
 
-/* Gallery 4:5 + chạm để phóng to */
+/* Gallery 4:5 */
 .gallery{background:#fff;border-bottom:1px solid var(--border)}
 .g-stage{position:relative;overflow:hidden;background:var(--surface)}
 .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .g-track::-webkit-scrollbar{display:none}
-.g-slide{flex:0 0 100%;aspect-ratio:4/5;position:relative;scroll-snap-align:start;background:var(--surface);cursor:zoom-in}
+.g-slide{flex:0 0 100%;aspect-ratio:4/5;position:relative;scroll-snap-align:start;background:var(--surface)}
 .g-slide img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .g-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--text);font-size:24px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15);padding-bottom:2px}
 .g-prev{left:10px}
 .g-next{right:10px}
 .g-badge{position:absolute;top:12px;left:12px;z-index:3;background:var(--pk);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:14px}
-.g-zoom-hint{position:absolute;bottom:12px;left:12px;z-index:3;background:rgba(0,0,0,.52);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:14px;pointer-events:none}
 .g-counter{position:absolute;bottom:12px;right:12px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:14px}
 .g-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:5px;padding:4px 8px;border-radius:12px;background:rgba(0,0,0,.22)}
 .g-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);border:none;cursor:pointer;transition:all .2s}
@@ -144,7 +143,7 @@ button{font-family:var(--font)}
 .qty-ctrl button:disabled{opacity:.35;cursor:not-allowed}
 .qty-ctrl span{min-width:30px;text-align:center;font-weight:800;font-size:13.5px}
 
-/* Lưới 2x2 Điểm nổi bật chất liệu (Visual Proof) */
+/* Lưới 2x2 Điểm nổi bật chất liệu */
 .hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .hl-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 10px;display:flex;align-items:flex-start;gap:9px}
 .hl-ic{font-size:18px;line-height:1.1;flex-shrink:0}
@@ -266,16 +265,6 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
 .sb-buy strong{font-size:14px;font-weight:800}
 .sb-buy span{font-size:11px;font-weight:600;opacity:.95}
 
-/* Lightbox Zoom */
-.lb-bg{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:16px}
-.lb-bg.show{display:flex}
-.lb-img{max-width:100%;max-height:84vh;border-radius:10px;object-fit:contain;display:block}
-.lb-close{position:fixed;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.18);color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lb-prev{left:12px}
-.lb-next{right:12px}
-.lb-cnt{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:700;background:rgba(0,0,0,.5);padding:4px 12px;border-radius:16px}
-
 /* Bottom Sheet chọn phân loại */
 .vs-bg{display:none;position:fixed;inset:0;z-index:450;background:rgba(0,0,0,.52);align-items:flex-end;justify-content:center}
 .vs-bg.show{display:flex}
@@ -343,7 +332,6 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
     <div class="g-stage">
       <div class="g-track" id="g-track"></div>
       <span class="g-badge" id="g-badge" style="display:none"></span>
-      <span class="g-zoom-hint">🔍 Chạm ảnh để phóng to</span>
       <button type="button" class="g-arrow g-prev is-hidden" id="g-prev" onclick="moveSlide(-1)" aria-label="Ảnh trước">‹</button>
       <button type="button" class="g-arrow g-next is-hidden" id="g-next" onclick="moveSlide(1)" aria-label="Ảnh sau">›</button>
       <div class="g-dots is-hidden" id="g-dots"></div>
@@ -404,7 +392,7 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
     <div class="hl-grid" id="hl-grid"></div>
     <div class="desc-body" id="p-desc"></div>
     <details class="sz-acc">
-      <summary>📏 Xem bảng thông số size đầy đủ (S – 7XL)</summary>
+      <summary>📏 Xem bảng thông số size đầy đủ (M – 7XL)</summary>
       <table class="sz-tbl">
         <thead><tr><th>Size</th><th>Cân nặng</th><th>Ngực</th><th>Eo</th><th>Mông</th></tr></thead>
         <tbody id="sz-tbl-body"></tbody>
@@ -534,15 +522,6 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
   </div>
 </div>
 
-<!-- Lightbox Zoom -->
-<div class="lb-bg" id="lb-bg" onclick="if(event.target===this)closeLightbox()">
-  <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Đóng">×</button>
-  <button type="button" class="lb-nav lb-prev" id="lb-prev" onclick="moveLightbox(-1)" aria-label="Ảnh trước">‹</button>
-  <img class="lb-img" id="lb-img" alt="">
-  <button type="button" class="lb-nav lb-next" id="lb-next" onclick="moveLightbox(1)" aria-label="Ảnh sau">›</button>
-  <div class="lb-cnt" id="lb-cnt">1/1</div>
-</div>
-
 <!-- Bottom Sheet chọn phân loại -->
 <div class="vs-bg" id="vs-bg" onclick="if(event.target===this)closeVariantSheet()">
   <div class="vs-sheet" role="dialog" aria-modal="true" aria-labelledby="vs-chosen-txt">
@@ -619,16 +598,15 @@ const SHOW_CHAT_BUTTONS = !!(SETTINGS.shop && SETTINGS.shop.showChatButtons);
 const FORM_DRAFT_KEY = 'mbs_lp_form_draft';
 
 const SIZE_TABLE = {
-  'S':{w:'40–48kg',b:'78–84cm',e:'62–68cm',m:'84–90cm'},
-  'M':{w:'48–55kg',b:'84–90cm',e:'68–74cm',m:'90–96cm'},
-  'L':{w:'55–65kg',b:'90–96cm',e:'74–80cm',m:'96–102cm'},
-  'XL':{w:'65–75kg',b:'96–102cm',e:'80–88cm',m:'102–108cm'},
-  '2XL':{w:'75–85kg',b:'102–108cm',e:'88–96cm',m:'108–114cm'},
-  '3XL':{w:'85–95kg',b:'108–116cm',e:'96–104cm',m:'114–120cm'},
-  '4XL':{w:'95–105kg',b:'116–124cm',e:'104–112cm',m:'120–128cm'},
-  '5XL':{w:'105–115kg',b:'124–132cm',e:'112–122cm',m:'128–136cm'},
-  '6XL':{w:'115–120kg',b:'132–140cm',e:'122–132cm',m:'136–144cm'},
-  '7XL':{w:'120–130kg',b:'140–148cm',e:'132–142cm',m:'144–152cm'}
+  'M':  {w:'<58kg',    b:'<95cm',    e:'<80cm',    m:'<95cm'},
+  'L':  {w:'59–65kg',  b:'95–99cm',  e:'80–84cm',  m:'95–99cm'},
+  'XL': {w:'66–72kg',  b:'100–104cm',e:'85–89cm',  m:'100–104cm'},
+  '2XL':{w:'73–79kg',  b:'105–109cm',e:'90–94cm',  m:'105–109cm'},
+  '3XL':{w:'80–86kg',  b:'110–119cm',e:'95–99cm',  m:'110–119cm'},
+  '4XL':{w:'87–93kg',  b:'120–129cm',e:'100–104cm',m:'120–129cm'},
+  '5XL':{w:'93–100kg', b:'130–139cm',e:'105–109cm',m:'130–139cm'},
+  '6XL':{w:'101–110kg',b:'140–150cm',e:'110–119cm',m:'140–150cm'},
+  '7XL':{w:'111–120kg',b:'<160cm',   e:'120–130cm',m:'<160cm'}
 };
 
 const PROVINCES = [
@@ -650,19 +628,19 @@ const HIGHLIGHTS = {
     {ic:'❄️',t:'Vải băng lạnh Hàn',s:'Mềm mịn, mát tay, không bí'},
     {ic:'☀️',t:'Chống tia UV',s:'Công nghệ Sunstop Cool-Air'},
     {ic:'✨',t:'Co giãn 4 chiều',s:'Không xù, không bai nhão'},
-    {ic:'📏',t:'Form chuẩn S–7XL',s:'Che bụng & bắp tay cực khéo'}
+    {ic:'📏',t:'Form chuẩn M–7XL',s:'Che bụng & bắp tay cực khéo'}
   ],
   dress: [
     {ic:'👗',t:'Dáng suông chữ A',s:'Che bụng, hông & đùi khéo léo'},
     {ic:'🧵',t:'Cotton 4 chiều',s:'Thoáng mát, đứng form, không lộ'},
     {ic:'✨',t:'Tay lửng che bắp tay',s:'Mặc gọn người, tôn dáng'},
-    {ic:'📏',t:'Đủ size 40–130kg',s:'Thiết kế riêng cho vóc dáng Việt'}
+    {ic:'📏',t:'Đủ size tới 120kg',s:'Thiết kế riêng cho vóc dáng Việt'}
   ],
   tshirt: [
     {ic:'👕',t:'Thun mềm thoáng',s:'Co giãn 4 chiều, thấm hút tốt'},
     {ic:'✨',t:'Form rộng vạt bầu',s:'Phủ bụng dưới, hack dáng cao'},
     {ic:'🎨',t:'Basic dễ phối đồ',s:'Không kén da, không lỗi mốt'},
-    {ic:'📏',t:'Đủ size 40–130kg',s:'Mặc thoải mái suốt cả ngày'}
+    {ic:'📏',t:'Đủ size tới 120kg',s:'Mặc thoải mái suốt cả ngày'}
   ],
   general: [
     {ic:'✨',t:'Form chuẩn bigsize',s:'Che khuyết điểm, mặc gọn dáng'},
@@ -738,7 +716,6 @@ let selSize = (PRODUCT.sizes && PRODUCT.sizes[0]) || 'XL';
 let topQty = 1;
 let galleryImgs = [];
 let galleryIdx = 0;
-let lbIdx = 0;
 let cartItems = [];
 let nextCartId = 1;
 let vsState = { mode: 'add', editId: null, colorIdx: 0, size: selSize, qty: 1 };
@@ -956,7 +933,7 @@ function addOrMergeCartItem(colorIdx, size, qtyToAdd){
   fireAddToCart(q);
 }
 
-/* Gallery + Lightbox Zoom */
+/* Gallery */
 function renderGallery(){
   const colors = PRODUCT.colors || [];
   galleryImgs = ((colors[selColorIdx] && colors[selColorIdx].images) || []).filter(Boolean);
@@ -968,7 +945,7 @@ function renderGallery(){
 
   const track = document.getElementById('g-track');
   track.innerHTML = galleryImgs.map((src, i)=>
-    `<div class="g-slide" onclick="openLightbox(${i})"><img src="${esc(cldUrl(src, 720))}" alt="${esc(PRODUCT.name)} - ảnh ${i+1}" ${i===0?'fetchpriority="high"':'loading="lazy"'}></div>`
+    `<div class="g-slide"><img src="${esc(cldUrl(src, 720))}" alt="${esc(PRODUCT.name)} - ảnh ${i+1}" ${i===0?'fetchpriority="high"':'loading="lazy"'}></div>`
   ).join('');
   track.scrollLeft = 0;
 
@@ -1020,30 +997,6 @@ function goToSlide(idx){
 }
 function moveSlide(dir){ goToSlide(galleryIdx + dir); }
 
-function openLightbox(idx){
-  if(!galleryImgs.length) return;
-  lbIdx = idx;
-  updateLightbox();
-  document.getElementById('lb-bg').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox(){
-  document.getElementById('lb-bg').classList.remove('show');
-  document.body.style.overflow = '';
-}
-function moveLightbox(dir){
-  if(!galleryImgs.length) return;
-  lbIdx = (lbIdx + dir + galleryImgs.length) % galleryImgs.length;
-  updateLightbox();
-}
-function updateLightbox(){
-  const multi = galleryImgs.length > 1;
-  document.getElementById('lb-img').src = cldUrl(galleryImgs[lbIdx], 1200);
-  document.getElementById('lb-cnt').textContent = (lbIdx + 1) + '/' + galleryImgs.length;
-  document.getElementById('lb-prev').classList.toggle('is-hidden', !multi);
-  document.getElementById('lb-next').classList.toggle('is-hidden', !multi);
-}
-
 function renderColors(){
   const colors = PRODUCT.colors || [];
   document.getElementById('color-list').innerHTML = colors.map((c, i)=>{
@@ -1058,7 +1011,7 @@ function renderColors(){
 function pickColor(i){ selColorIdx = i; renderColors(); renderAllOrderUI(); }
 
 function renderSizes(){
-  const sizes = PRODUCT.sizes || ['S','M','L','XL','2XL','3XL','4XL','5XL'];
+  const sizes = PRODUCT.sizes || ['M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL'];
   document.getElementById('size-grid').innerHTML = sizes.map(s=>{
     const wt = SIZE_TABLE[s] ? SIZE_TABLE[s].w : '';
     return `<button type="button" class="s-btn${s===selSize?' sel':''}" onclick="pickSize('${esc(s)}')"><strong>${esc(s)}</strong><span>${esc(wt)}</span></button>`;
@@ -1231,7 +1184,7 @@ function closeVariantSheet(){
 }
 function renderVariantSheet(){
   const colors = PRODUCT.colors || [];
-  const sizes = PRODUCT.sizes || ['L','XL','2XL','3XL','4XL','5XL'];
+  const sizes = PRODUCT.sizes || ['M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL'];
   const cName = getColorName(vsState.colorIdx);
 
   document.getElementById('vs-img').src = getColorThumb(vsState.colorIdx, 200);
@@ -1324,8 +1277,8 @@ function renderReviews(){
     return;
   }
   const pool = REVIEW_POOLS[getReviewGroup(PRODUCT.cat)] || REVIEW_POOLS.general;
-  const sizes = (PRODUCT.sizes && PRODUCT.sizes.length) ? PRODUCT.sizes : ['L','XL','2XL','3XL'];
-  const sWeight = {S:[46,52],M:[50,55],L:[58,64],XL:[67,74],'2XL':[77,84],'3XL':[87,94],'4XL':[97,104],'5XL':[107,114],'6XL':[115,120],'7XL':[121,129]};
+  const sizes = (PRODUCT.sizes && PRODUCT.sizes.length) ? PRODUCT.sizes : ['M','L','XL','2XL','3XL'];
+  const sWeight = {M:[50,58],L:[59,65],XL:[66,72],'2XL':[73,79],'3XL':[80,86],'4XL':[87,93],'5XL':[93,100],'6XL':[101,110],'7XL':[111,120]};
   const cnt = Math.max(5, Math.round(sold * (30 + (rHash(PRODUCT.id, 777) % 28)) / 100));
   document.getElementById('rv-count').textContent = cnt.toLocaleString('vi-VN') + ' đánh giá';
 
@@ -1340,7 +1293,7 @@ function renderReviews(){
   listEl.innerHTML = picked.map((rv, i)=>{
     const nm = REVIEW_NAMES[rHash(PRODUCT.id, 100 + i) % REVIEW_NAMES.length];
     const sz = sizes[rHash(PRODUCT.id, 200 + i) % sizes.length];
-    const wr = sWeight[sz] || [68,78];
+    const wr = sWeight[sz] || [66,72];
     const wt = wr[0] + (rHash(PRODUCT.id, 300 + i) % (wr[1] - wr[0] + 1));
     const days = (rv.r === 5 ? 1 : 6) + (rHash(PRODUCT.id, 400 + i) % 9);
     const when = days === 1 ? 'Hôm qua' : (days < 7 ? days + ' ngày trước' : Math.floor(days/7) + ' tuần trước');
@@ -1630,7 +1583,7 @@ function init(){
   document.getElementById('p-rating').textContent = rating.toFixed(1);
   document.getElementById('rv-big').textContent = rating.toFixed(1);
   document.getElementById('p-sold').textContent = 'Đã bán ' + (PRODUCT.sold || 0).toLocaleString('vi-VN');
-  document.getElementById('p-desc').textContent = PRODUCT.desc || 'Thiết kế riêng cho nàng bigsize 40–130kg, form chuẩn che khuyết điểm, chất vải mềm đẹp thoải mái cả ngày.';
+  document.getElementById('p-desc').textContent = PRODUCT.desc || 'Thiết kế riêng cho nàng bigsize tới 120kg, form chuẩn che khuyết điểm, chất vải mềm đẹp thoải mái cả ngày.';
 
   document.getElementById('f-city').innerHTML = '<option value="">-- Chọn tỉnh / thành phố --</option>' +
     PROVINCES.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
