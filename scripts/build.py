@@ -41,7 +41,6 @@ def hash_vip_phones(phones: list) -> list[str]:
         p = norm_phone(raw)
         if not p:
             continue
-        # Nếu đã là SHA-256 hash (64 ký tự hex) thì giữ nguyên
         h = p.lower() if re.fullmatch(r"[0-9a-fA-F]{64}", p) else hashlib.sha256(p.encode("utf-8")).hexdigest()
         if h not in seen:
             seen.add(h)
@@ -82,12 +81,12 @@ def main():
     settings = load_json("settings.json", {})
     vouchers = load_json("vouchers.json", [])
     vip_hashes = hash_vip_phones(load_json("vip.json", []))
+    testimonials = [t for t in load_json("testimonials.json", []) if t.get("visible", True)]
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
 
     site_url = settings.get("shop", {}).get("website", "https://mumbigsize.com").rstrip("/")
     fb_pixel_id = str(settings.get("shop", {}).get("fbPixelId", "")).strip()
 
-    # Đảm bảo không bao giờ lộ cấu hình Telegram ra HTML public
     settings.pop("telegram", None)
 
     OUT_DIR.mkdir(exist_ok=True)
@@ -149,14 +148,12 @@ def main():
             .replace("{{SETTINGS_JSON}}", safe_json(settings))
             .replace("{{VOUCHERS_JSON}}", safe_json(vouchers))
             .replace("{{VIP_JSON}}", safe_json(vip_hashes))
+            .replace("{{TESTIMONIALS_JSON}}", safe_json(testimonials))
         )
 
         prod_dir = OUT_DIR / slug
         prod_dir.mkdir(parents=True, exist_ok=True)
         (prod_dir / "index.html").write_text(page_html, encoding="utf-8")
-
-        color_samples = [f"?color={slugify(c.get('name', ''))}" for c in (p.get("colors") or []) if c.get("name")]
-        print(f"[OK] {canonical}  |  color params: {', '.join(color_samples)}")
 
         sitemap_urls.append(canonical)
         feed_rows.append({
@@ -175,13 +172,11 @@ def main():
             "google_product_category": "Apparel & Accessories > Clothing",
         })
 
-    # Dọn các thư mục cũ trong p/ của sản phẩm đã ẩn hoặc đổi tên
     for child in OUT_DIR.iterdir():
         if child.is_dir() and child.name not in used_slugs:
             shutil.rmtree(child)
             print(f"[REMOVED STALE] p/{child.name}/")
 
-    # Xuất feed.csv chuẩn Meta Catalog
     with open(ROOT / "feed.csv", "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(
             f,
@@ -194,7 +189,6 @@ def main():
         writer.writeheader()
         writer.writerows(feed_rows)
 
-    # Xuất sitemap.xml
     sm_items = "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in sitemap_urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_items}\n</urlset>\n',
