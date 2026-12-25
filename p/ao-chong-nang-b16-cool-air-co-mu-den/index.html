@@ -56,7 +56,6 @@
 }
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:calc(96px + var(--safe-b))}
-body.kb-open .sticky-bar{transform:translateY(120%);opacity:0;pointer-events:none}
 a{color:inherit;text-decoration:none}
 button{font-family:var(--font)}
 .is-hidden{display:none!important}
@@ -64,9 +63,8 @@ button{font-family:var(--font)}
 .wrap{max-width:540px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 28px rgba(0,0,0,.04)}
 
 /* Header */
-.lp-head{position:sticky;top:0;z-index:100;height:52px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
-.lp-back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--text);padding:6px 10px;border-radius:8px;background:var(--surface)}
-.lp-brand{font-size:15px;font-weight:800;color:var(--pk);letter-spacing:-.2px}
+.lp-head{position:sticky;top:0;z-index:100;height:52px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:8px}
+.lp-brand{font-size:15.5px;font-weight:800;color:var(--pk);letter-spacing:-.2px}
 .lp-brand span{color:var(--text)}
 .lp-fs-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--gr);background:var(--gr-l);padding:5px 10px;border-radius:14px;white-space:nowrap}
 .lp-zalo-top{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:var(--zl);padding:6px 11px;border-radius:20px}
@@ -158,16 +156,10 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .sz-tbl th{background:var(--surface);color:var(--text);padding:8px 6px;text-align:left;font-weight:700;border-top:1px solid var(--border)}
 .sz-tbl td{padding:7px 6px;border-top:1px solid var(--border)}
 
-/* Đánh giá sản phẩm mặc định THU GỌN */
-details.rv-acc{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
-details.rv-acc summary{list-style:none;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface)}
-details.rv-acc summary::-webkit-details-marker{display:none}
+/* Đánh giá sản phẩm (mở sẵn) */
+.rv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:4px}
 .rv-sum-left{display:flex;align-items:center;gap:10px}
-.rv-big{font-size:22px;font-weight:800;color:var(--text);line-height:1}
-.rv-toggle-pill{font-size:12px;font-weight:700;color:var(--pk-d);background:#fff;border:1px solid var(--border);padding:5px 10px;border-radius:16px;white-space:nowrap}
-details.rv-acc[open] .rv-toggle-pill::after{content:' ▲'}
-details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
-.rv-body{padding:4px 14px 12px;border-top:1px solid var(--border)}
+.rv-big{font-size:24px;font-weight:800;color:var(--text);line-height:1}
 .rv-item{padding:11px 0;border-top:1px solid var(--border)}
 .rv-item:first-child{border-top:none}
 .rv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
@@ -238,7 +230,7 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
 .btn-submit:disabled{opacity:.6;cursor:not-allowed}
 .submit-trust{text-align:center;font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.5}
 
-/* Section: Khách hàng nói gì về Mũm? (Đã khóa click thoát sang FB) */
+/* Section: Khách hàng nói gì về Mũm? (Giới hạn 4 bài, khóa click thoát sang FB) */
 .mum-testi-sec{background:#fff;padding:18px 14px 20px;margin-bottom:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .mum-testi-head{margin-bottom:12px}
 .mum-testi-head h2{font-size:16px;font-weight:800;color:var(--text);margin-bottom:3px}
@@ -254,7 +246,7 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
 .mt-text-user{font-size:12px;font-weight:700;color:var(--text);margin-top:auto}
 
 /* Sticky Bottom Bar */
-.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.98);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px 10px calc(8px + var(--safe-b));box-shadow:0 -4px 16px rgba(0,0,0,.06);transition:transform .2s ease,opacity .2s ease}
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.98);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px 10px calc(8px + var(--safe-b));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
 .sticky-inner{max-width:540px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .sb-chat{width:44px;height:46px;border-radius:10px;border:1.5px solid var(--zl);background:#EEF5FF;color:var(--zl);font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sb-chat-fb{border-color:var(--fb);background:#EEF4FF;color:var(--fb)}
@@ -262,6 +254,7 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
 .sb-cart-ic{font-size:17px;line-height:1}
 .sb-badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:10px;background:var(--re);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff}
 .sb-buy{flex:1;height:46px;border:none;border-radius:10px;background:var(--grad);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(233,30,140,.24);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:0 10px}
+.sb-buy:disabled{opacity:.6;cursor:not-allowed}
 .sb-buy strong{font-size:14px;font-weight:800}
 .sb-buy span{font-size:11px;font-weight:600;opacity:.95}
 
@@ -322,7 +315,6 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
 
 <div class="wrap">
   <header class="lp-head">
-    <a class="lp-back" href="/">← Xem thêm</a>
     <a class="lp-brand" href="/">Mũm <span>Big Size</span></a>
     <span class="lp-fs-chip" id="hdr-fs-chip">Freeship 2 SP</span>
     <a class="lp-zalo-top is-hidden" data-chat="1" id="zalo-top-btn" href="https://zalo.me/0868488884" target="_blank" rel="noopener">💬 Tư vấn</a>
@@ -400,21 +392,19 @@ details.rv-acc:not([open]) .rv-toggle-pill::after{content:' ▼'}
     </details>
   </section>
 
-  <!-- Đánh giá sản phẩm mặc định THU GỌN -->
-  <section class="sec">
-    <details class="rv-acc" id="rv-acc">
-      <summary>
-        <div class="rv-sum-left">
-          <div class="rv-big" id="rv-big">4.8</div>
-          <div>
-            <div class="stars" style="font-size:13px">★★★★★</div>
-            <div style="font-size:12px;color:var(--muted)" id="rv-count">Đánh giá sản phẩm</div>
-          </div>
+  <!-- Đánh giá sản phẩm (mở sẵn) -->
+  <section class="sec" id="reviews-sec">
+    <div class="rv-head">
+      <div class="rv-sum-left">
+        <div class="rv-big" id="rv-big">4.8</div>
+        <div>
+          <div class="stars" style="font-size:13px">★★★★★</div>
+          <div style="font-size:12px;color:var(--muted)" id="rv-count">Đánh giá sản phẩm</div>
         </div>
-        <span class="rv-toggle-pill">Xem đánh giá</span>
-      </summary>
-      <div class="rv-body" id="rv-list"></div>
-    </details>
+      </div>
+      <span style="font-size:12px;font-weight:700;color:var(--gr)">✓ 100% khách đã mua</span>
+    </div>
+    <div id="rv-list"></div>
   </section>
 
   <!-- Form đặt hàng -->
@@ -629,7 +619,7 @@ const HIGHLIGHTS = {
     {ic:'❄️',t:'Vải băng lạnh Hàn',s:'Mềm mịn, mát tay, không bí'},
     {ic:'☀️',t:'Chống tia UV',s:'Công nghệ Sunstop Cool-Air'},
     {ic:'✨',t:'Co giãn 4 chiều',s:'Không xù, không bai nhão'},
-    {ic:'📏',t:'Form chuẩn M–7XL',s:'Che bụng & bắp tay cực khéo'}
+    {ic:'📏',t:'Form chuẩn S–7XL',s:'Che bụng & bắp tay cực khéo'}
   ],
   dress: [
     {ic:'👗',t:'Dáng suông chữ A',s:'Che bụng, hông & đùi khéo léo'},
@@ -726,6 +716,7 @@ let isVip = false;
 let curOrderCode = '';
 let pendingBankOrder = null;
 let icFired = false;
+let isSubmitting = false;
 let stickyInOrderMode = false;
 const firedPurchaseCodes = new Set();
 
@@ -1012,7 +1003,7 @@ function renderColors(){
 function pickColor(i){ selColorIdx = i; renderColors(); renderAllOrderUI(); }
 
 function renderSizes(){
-  const sizes = PRODUCT.sizes || ['M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL'];
+  const sizes = PRODUCT.sizes || ['S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL'];
   document.getElementById('size-grid').innerHTML = sizes.map(s=>{
     const wt = SIZE_TABLE[s] ? SIZE_TABLE[s].w : '';
     return `<button type="button" class="s-btn${s===selSize?' sel':''}" onclick="pickSize('${esc(s)}')"><strong>${esc(s)}</strong><span>${esc(wt)}</span></button>`;
@@ -1185,7 +1176,7 @@ function closeVariantSheet(){
 }
 function renderVariantSheet(){
   const colors = PRODUCT.colors || [];
-  const sizes = PRODUCT.sizes || ['M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL'];
+  const sizes = PRODUCT.sizes || ['S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL'];
   const cName = getColorName(vsState.colorIdx);
 
   document.getElementById('vs-img').src = getColorThumb(vsState.colorIdx, 200);
@@ -1278,8 +1269,8 @@ function renderReviews(){
     return;
   }
   const pool = REVIEW_POOLS[getReviewGroup(PRODUCT.cat)] || REVIEW_POOLS.general;
-  const sizes = (PRODUCT.sizes && PRODUCT.sizes.length) ? PRODUCT.sizes : ['M','L','XL','2XL','3XL'];
-  const sWeight = {M:[50,58],L:[59,65],XL:[66,72],'2XL':[73,79],'3XL':[80,86],'4XL':[87,93],'5XL':[93,100],'6XL':[101,110],'7XL':[111,120]};
+  const sizes = (PRODUCT.sizes && PRODUCT.sizes.length) ? PRODUCT.sizes : ['S','M','L','XL','2XL','3XL'];
+  const sWeight = {S:[40,48],M:[48,58],L:[59,65],XL:[66,72],'2XL':[73,79],'3XL':[80,86],'4XL':[87,93],'5XL':[93,100],'6XL':[101,110],'7XL':[111,120]};
   const cnt = Math.max(5, Math.round(sold * (30 + (rHash(PRODUCT.id, 777) % 28)) / 100));
   document.getElementById('rv-count').textContent = cnt.toLocaleString('vi-VN') + ' đánh giá';
 
@@ -1309,12 +1300,13 @@ function renderReviews(){
   }).join('');
 }
 
-/* Section: Khách hàng nói gì về Mũm? (Không hiện nút Xem trên FB & khóa click iframe) */
+/* Section: Khách hàng nói gì về Mũm? (Giới hạn tối đa 4 bài để tránh nặng máy) */
 function renderMumTestimonials(){
   if(!Array.isArray(TESTIMONIALS) || !TESTIMONIALS.length) return;
+  const list = TESTIMONIALS.slice(0, 4);
   const sec = document.getElementById('mum-testi-sec');
   const track = document.getElementById('mum-testi-track');
-  track.innerHTML = TESTIMONIALS.map(t => {
+  track.innerHTML = list.map(t => {
     if(t.type === 'fb' && t.fbUrl){
       const src = 'https://www.facebook.com/plugins/post.php?href=' + encodeURIComponent(t.fbUrl) + '&show_text=true&width=340';
       return `
@@ -1476,6 +1468,8 @@ async function postOrderToSheet(payload){
   }catch(e){ console.error(e); }
 }
 async function submitOrder(){
+  if(isSubmitting) return;
+
   const name = document.getElementById('f-name').value.trim();
   const phone = normPhone(document.getElementById('f-phone').value);
   const city = document.getElementById('f-city').value;
@@ -1497,12 +1491,16 @@ async function submitOrder(){
     return;
   }
 
+  isSubmitting = true;
   const btn = document.getElementById('btn-submit');
+  const sbBtn = document.getElementById('sb-buy-btn');
   btn.disabled = true; btn.textContent = 'Đang gửi đơn hàng...';
+  if(sbBtn) sbBtn.disabled = true;
+
   const payload = buildPayload(curOrderCode, c, 'COD', 'Chờ xác nhận');
   await postOrderToSheet(payload);
   firePurchase(curOrderCode, c);
-  btn.disabled = false; updateSummary();
+
   showSuccess(
     'Đặt hàng thành công!',
     `Mã đơn <strong>${esc(curOrderCode)}</strong> (${c.totalQty} sản phẩm · ${fmtVnd(c.total)}) đã được ghi nhận. Mũm Big Size sẽ gọi xác nhận và giao hàng sớm nhất!`
@@ -1537,13 +1535,18 @@ function downloadQr(){
 }
 async function confirmBankTransfer(){
   if(!pendingBankOrder) return;
+  const order = pendingBankOrder;
+  pendingBankOrder = null;
+  isSubmitting = true;
   const btn = document.getElementById('qr-confirm-btn');
+  const sbBtn = document.getElementById('sb-buy-btn');
   btn.disabled = true; btn.textContent = 'Đang gửi xác nhận đơn...';
-  const { code, c } = pendingBankOrder;
+  if(sbBtn) sbBtn.disabled = true;
+
+  const { code, c } = order;
   const payload = buildPayload(code, c, 'VietQR', 'Đã chuyển - chờ xác nhận');
   await postOrderToSheet(payload);
   firePurchase(code, c);
-  pendingBankOrder = null;
   closeQrModal();
   showSuccess(
     'Đã ghi nhận đơn hàng!',
@@ -1600,21 +1603,6 @@ function init(){
     if(id !== 'f-note') el.addEventListener('focus', fireInitiateCheckout, { once: true });
     el.addEventListener('input', saveFormDraft);
     el.addEventListener('change', saveFormDraft);
-  });
-
-  // Ẩn thanh Sticky Bar khi khách mở bàn phím nhập form trên điện thoại
-  document.addEventListener('focusin', e=>{
-    if(e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){
-      document.body.classList.add('kb-open');
-    }
-  });
-  document.addEventListener('focusout', ()=>{
-    setTimeout(()=>{
-      const a = document.activeElement;
-      if(!a || !/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){
-        document.body.classList.remove('kb-open');
-      }
-    }, 120);
   });
 
   document.getElementById('top-qty-minus').disabled = true;
