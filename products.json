@@ -1027,5 +1027,44 @@
     ],
     "desc": "🌟 HÀNG QCCC: Chuẩn từng đường kim, khóa kéo êm, form chuẩn.\n🧶 NỈ LÔNG CÁO MỊN: Dày dặn giữ nhiệt đỉnh cao, mềm mịn, BAO KHÔNG XÙ.\n✨ Hack dáng, che khuyết điểm cực khéo.\n🧢 MŨ TRÙM SÂU: Che kín gió rét, đeo tai nghe cực thoải mái.",
     "topBanner": true
+  },
+  {
+    "id": 1798171386992,
+    "name": "Hoodie Nỉ Lót Lông Cáo Mịn Đỏ Cherry Mũ 2 Lớp Hàng QCCC",
+    "price": 299,
+    "old": 499,
+    "emoji": "👗",
+    "cat": "ao-khoac-dong",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL",
+      "7XL"
+    ],
+    "colors": [
+      {
+        "name": "Đỏ đô",
+        "hex": "#7B1F2D",
+        "images": [
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798171312/mum-bigsize/iuv1dmtl15tjqwu0vklg.webp",
+          "https://res.cloudinary.com/dwnqwmxob/image/upload/v1798171320/mum-bigsize/vuidz1odmi8bbylaurhw.webp"
+        ]
+      }
+    ],
+    "status": "on",
+    "sold": 5777,
+    "tags": [
+      "sale",
+      "hot",
+      "mới về"
+    ],
+    "desc": "🌟 HÀNG QCCC: Chuẩn từng đường kim, khóa kéo êm, form chuẩn.\n🧶 NỈ LÔNG CÁO MỊN: Dày dặn giữ nhiệt đỉnh cao, mềm mịn, BAO KHÔNG XÙ.\n✨ Hack dáng, che khuyết điểm cực khéo.\n🧢 MŨ TRÙM SÂU: Che kín gió rét, đeo tai nghe cực thoải mái.",
+    "topBanner": true
   }
 ]
