@@ -155,10 +155,6 @@ button{font-family:var(--font)}
 .size-detail{background:var(--surface);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px 14px;border:1px solid var(--border)}
 .size-detail strong{color:var(--text)}
 
-/* Lối thoát tư vấn có kiểm soát ngay khu vực chọn size */
-.sz-help-bar{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#F0F6FF;border:1px solid #CFE2FF;border-radius:10px;padding:8px 11px;font-size:12px;color:#1E3A5F}
-.sz-help-bar a{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#fff;background:var(--zl);padding:5px 10px;border-radius:16px;white-space:nowrap;flex-shrink:0}
-
 .top-action-box{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
 .top-qty-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .top-qty-row span{font-size:13px;font-weight:700;color:var(--text)}
@@ -474,11 +470,6 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 
     <div class="size-grid" id="size-grid"></div>
     <div class="size-detail" id="size-detail"></div>
-
-    <div class="sz-help-bar">
-      <span>Phân vân số đo ngực / bụng / bắp tay?</span>
-      <a id="sz-zalo-help" href="https://zalo.me/0868488884" target="_blank" rel="noopener">💬 Tư vấn 1 phút</a>
-    </div>
 
     <div class="top-action-box">
       <div class="top-qty-row">
@@ -2150,7 +2141,6 @@ function init(){
   const fbUrl = getMessengerUrl();
   document.getElementById('zalo-top-btn').href = zUrl;
   document.getElementById('zalo-bot-btn').href = zUrl;
-  document.getElementById('sz-zalo-help').href = zUrl;
   document.getElementById('fb-bot-btn').href = fbUrl;
 
   if(SHOW_CHAT_BUTTONS){
