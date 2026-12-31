@@ -22,7 +22,7 @@ def slugify(text: str) -> str:
 def cld_url(url: str, width: int = 720, fmt: str = "auto") -> str:
     if not url or "cloudinary.com" not in url or "/upload/" not in url:
         return url
-    return url.replace("/upload/", f"/upload/w_{width},c_fill,q_auto,f_{fmt}/", 1)
+    return url.replace("/upload/", f"/upload/w_{width},c_limit,q_auto,f_{fmt}/", 1)
 
 
 def norm_phone(phone: str) -> str:
@@ -106,24 +106,25 @@ def main():
 
         canonical = f"{site_url}/p/{slug}/"
         imgs = all_images(p)
-        raw_og_img = imgs[0] if imgs else f"{site_url}/og-image.jpg"
+        fallback_img = "https://res.cloudinary.com/dwnqwmxob/image/upload/v1794284085/mum-bigsize/q2lrdnml9lhoilb8mrwq.webp"
+        raw_og_img = imgs[0] if imgs else fallback_img
         og_img = cld_url(raw_og_img, 1200, fmt="jpg")
         preload_img = cld_url(raw_og_img, 720, fmt="auto")
-        extra_imgs = imgs[1:11]
+        extra_imgs = [cld_url(u, 1000, fmt="jpg") for u in imgs[1:11]]
 
         price_vnd = int(round(float(p.get("price", 0)) * 1000))
         old_vnd = int(round(float(p.get("old", 0)) * 1000))
         title = f"{p.get('name', 'Sản phẩm')} | Mũm Big Size"
         desc_clean = re.sub(r"\s+", " ", (p.get("desc") or "").strip())
         meta_desc = (desc_clean[:155] + "...") if len(desc_clean) > 155 else (
-            desc_clean or f"{p.get('name')} size S-7XL cho nàng 40-130kg. Freeship từ 2 SP, đổi size 7 ngày."
+            desc_clean or f"{p.get('name')} size S-7XL cho nàng 40-120kg. Freeship từ 2 SP, đổi size 7 ngày."
         )
 
         json_ld = {
             "@context": "https://schema.org",
             "@type": "Product",
             "name": p.get("name"),
-            "image": imgs[:5] or [og_img],
+            "image": [cld_url(u, 1000, fmt="jpg") for u in imgs[:5]] or [og_img],
             "description": meta_desc,
             "sku": str(p.get("id")),
             "brand": {"@type": "Brand", "name": "Mũm Big Size"},
@@ -141,6 +142,7 @@ def main():
             .replace("{{META_DESC}}", html.escape(meta_desc, quote=True))
             .replace("{{CANONICAL_URL}}", html.escape(canonical, quote=True))
             .replace("{{OG_IMAGE}}", html.escape(og_img, quote=True))
+            .replace("{{OG_PRICE}}", str(price_vnd))
             .replace("{{PRELOAD_IMAGE}}", html.escape(preload_img, quote=True))
             .replace("{{FB_PIXEL_ID}}", html.escape(fb_pixel_id, quote=True))
             .replace("{{JSON_LD}}", safe_json(json_ld))
