@@ -69,12 +69,18 @@ button{font-family:var(--font)}
 
 .wrap{width:100%;max-width:540px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 28px rgba(0,0,0,.04);overflow-x:clip}
 
-/* Header (chống rò rỉ traffic khỏi LP) */
-.lp-head{position:sticky;top:0;z-index:100;height:52px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:8px}
-.lp-brand{font-size:15.5px;font-weight:800;color:var(--pk);letter-spacing:-.2px;user-select:none}
+/* Header (chống rò rỉ traffic cho link Ads; chỉ hiện nút về trang chủ & giỏ chung khi vào qua ?from=home) */
+.lp-head{position:sticky;top:0;z-index:100;height:52px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
+.lp-head-left{display:flex;align-items:center;gap:8px;min-width:0}
+.lp-back-home{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--border);padding:5px 9px;border-radius:16px;white-space:nowrap;flex-shrink:0}
+.lp-brand{font-size:15px;font-weight:800;color:var(--pk);letter-spacing:-.2px;user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lp-brand span{color:var(--text)}
-.lp-fs-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--gr);background:var(--gr-l);padding:5px 10px;border-radius:14px;white-space:nowrap}
-.lp-zalo-top{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:var(--zl);padding:6px 11px;border-radius:20px}
+.lp-fs-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--gr);background:var(--gr-l);padding:5px 10px;border-radius:14px;white-space:nowrap;flex-shrink:0}
+.lp-home-cart{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#fff;background:var(--text);padding:6px 10px;border-radius:18px;white-space:nowrap;flex-shrink:0}
+.lp-home-cart span{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:10px;background:var(--pk);color:#fff;font-size:10.5px;font-weight:800}
+.lp-zalo-top{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:var(--zl);padding:6px 11px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.home-cart-links{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.home-cart-links a{font-size:12px;font-weight:700;color:var(--pk-d);text-decoration:underline}
 
 /* Gallery 4:5 */
 .gallery{background:#fff;border-bottom:1px solid var(--border)}
@@ -408,8 +414,13 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 
 <div class="wrap">
   <header class="lp-head">
-    <span class="lp-brand">Mũm <span>Big Size</span></span>
+    <div class="lp-head-left">
+      <a class="lp-back-home is-hidden" id="lp-back-home" href="/">← Trang chủ</a>
+      <span class="lp-brand" id="lp-brand-static">Mũm <span>Big Size</span></span>
+      <a class="lp-brand is-hidden" id="lp-brand-link" href="/">Mũm <span>Big Size</span></a>
+    </div>
     <span class="lp-fs-chip" id="hdr-fs-chip">🚚 Freeship từ 2 SP</span>
+    <a class="lp-home-cart is-hidden" id="lp-home-cart" href="/?open=cart">🛒 Giỏ <span id="lp-home-cart-cnt">0</span></a>
     <a class="lp-zalo-top is-hidden" data-chat="1" id="zalo-top-btn" href="https://zalo.me/0868488884" target="_blank" rel="noopener">💬 Tư vấn</a>
   </header>
 
@@ -761,6 +772,39 @@ const TESTIMONIALS = {{TESTIMONIALS_JSON}};
 
 const SHOW_CHAT_BUTTONS = !!(SETTINGS.shop && SETTINGS.shop.showChatButtons);
 const FORM_DRAFT_KEY = 'mbs_lp_form_draft';
+const HOME_CART_KEY = 'mbs_home_cart_v1';
+const _urlSp = new URLSearchParams(location.search);
+const IS_FROM_HOME = _urlSp.get('from') === 'home' && !_urlSp.get('fbclid') && !_urlSp.get('gclid') && !_urlSp.get('ttclid');
+
+function readHomeCart(){
+  try{ const raw = localStorage.getItem(HOME_CART_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }catch(e){ return []; }
+}
+function getHomeCartQty(){
+  return readHomeCart().reduce((s, it)=> s + (Number(it.qty)||1), 0);
+}
+function updateHomeCartBadge(){
+  if(!IS_FROM_HOME) return;
+  const el = document.getElementById('lp-home-cart-cnt');
+  if(el) el.textContent = getHomeCartQty();
+}
+function syncItemToHomeCart(colorIdx, size, qtyToAdd){
+  if(!IS_FROM_HOME || !size) return;
+  const q = Math.max(1, Number(qtyToAdd) || 1);
+  const colorName = getColorName(colorIdx);
+  const img = getColorThumb(colorIdx, 200);
+  const hc = readHomeCart();
+  const existing = hc.find(x => String(x.id) === String(PRODUCT.id) && x.size === size && (x.color||'') === colorName);
+  if(existing) existing.qty = Math.min(20, (Number(existing.qty)||1) + q);
+  else hc.push({ id: PRODUCT.id, name: PRODUCT.name, price: PRODUCT.price, size, color: colorName, img, qty: Math.min(20, q), url: location.pathname + '?from=home' });
+  try{ localStorage.setItem(HOME_CART_KEY, JSON.stringify(hc)); }catch(e){}
+  updateHomeCartBadge();
+}
+function clearCurrentProductFromHomeCart(){
+  if(!IS_FROM_HOME) return;
+  const hc = readHomeCart().filter(x => String(x.id) !== String(PRODUCT.id));
+  try{ localStorage.setItem(HOME_CART_KEY, JSON.stringify(hc)); }catch(e){}
+  updateHomeCartBadge();
+}
 
 const SIZE_TABLE = {
   'S':  {w:'40–48kg',  min:40,  max:48,  b:'78–84cm',  e:'62–68cm',  m:'84–90cm'},
@@ -1363,12 +1407,15 @@ function addCurrentTopToCart(){
   addOrMergeCartItem(selColorIdx, selSize, topQty);
   if(cartItems.length > 0) cartItems[0].customEdited = true;
   const addedQty = topQty;
+  if(IS_FROM_HOME) syncItemToHomeCart(selColorIdx, selSize, addedQty);
   topQty = 1;
   document.getElementById('top-qty').textContent = 1;
   document.getElementById('top-qty-minus').disabled = true;
   renderAllOrderUI();
   const c = calcOrder();
-  toast(`✓ Đã thêm ${getColorName(selColorIdx)} · ${selSize} (x${addedQty})` + (c.ship === 0 ? ' · Freeship!' : ''));
+  toast(IS_FROM_HOME
+    ? `✓ Đã thêm ${getColorName(selColorIdx)} · ${selSize} (x${addedQty}) vào giỏ chung (${getHomeCartQty()} SP)`
+    : (`✓ Đã thêm ${getColorName(selColorIdx)} · ${selSize} (x${addedQty})` + (c.ship === 0 ? ' · Freeship!' : '')));
 }
 function goToOrderForm(){
   if(cartItems.length === 0){
@@ -1546,9 +1593,13 @@ function renderCartList(){
   const hint = document.getElementById('top-cart-hint');
   if(cartItems.length > 0){
     hint.className = 'top-cart-hint show' + (c.ship === 0 ? '' : ' warn');
-    hint.innerHTML = c.ship === 0
+    const homeQty = IS_FROM_HOME ? getHomeCartQty() : 0;
+    const homeLinks = (IS_FROM_HOME && homeQty > 0)
+      ? `<div class="home-cart-links"><a href="/">← Chọn thêm mẫu khác</a><a href="/?open=cart">Xem giỏ chung (${homeQty} SP) →</a></div>`
+      : '';
+    hint.innerHTML = (c.ship === 0
       ? `✓ Đang có <strong>${c.totalQty} SP (${fmtVnd(c.sub)})</strong> trong đơn — đã <strong>MIỄN PHÍ SHIP</strong>!`
-      : `✓ Đang có <strong>${c.totalQty} SP</strong> trong đơn. Mua từ <strong>2 SP</strong> để được <strong>FREESHIP</strong>!`;
+      : `✓ Đang có <strong>${c.totalQty} SP</strong> trong đơn. Mua từ <strong>2 SP</strong> để được <strong>FREESHIP</strong>!`) + homeLinks;
   } else {
     hint.className = 'top-cart-hint';
     hint.innerHTML = '';
@@ -1676,6 +1727,7 @@ function submitVariantSheet(){
     cartItems.push({ id: nextCartId++, colorIdx: selColorIdx, size: selSize, qty: topQty, customEdited: true });
   }
   addOrMergeCartItem(vsState.colorIdx, vsState.size, vsState.qty);
+  if(IS_FROM_HOME) syncItemToHomeCart(vsState.colorIdx, vsState.size, vsState.qty);
   if(!selSize){
     selColorIdx = vsState.colorIdx;
     selSize = vsState.size;
@@ -2123,6 +2175,7 @@ async function confirmBankTransfer(){
   );
 }
 function showSuccess(title, descText, payload, c){
+  clearCurrentProductFromHomeCart();
   lastSuccessOrder = { payload, c };
   document.getElementById('ok-title').textContent = title;
   document.getElementById('ok-desc').textContent = descText;
@@ -2170,6 +2223,15 @@ function init(){
   document.getElementById('zalo-top-btn').href = zUrl;
   document.getElementById('zalo-bot-btn').href = zUrl;
   document.getElementById('fb-bot-btn').href = fbUrl;
+
+  if(IS_FROM_HOME){
+    document.getElementById('lp-back-home').classList.remove('is-hidden');
+    document.getElementById('lp-brand-static').classList.add('is-hidden');
+    document.getElementById('lp-brand-link').classList.remove('is-hidden');
+    document.getElementById('hdr-fs-chip').classList.add('is-hidden');
+    document.getElementById('lp-home-cart').classList.remove('is-hidden');
+    updateHomeCartBadge();
+  }
 
   if(SHOW_CHAT_BUTTONS){
     document.getElementById('hdr-fs-chip').classList.add('is-hidden');
@@ -2229,7 +2291,7 @@ function init(){
   renderAllOrderUI();
   updateStickyMode();
   window.addEventListener('scroll', updateStickyMode, { passive: true });
-  window.addEventListener('pageshow', resetSubmitButtons);
+  window.addEventListener('pageshow', () => { resetSubmitButtons(); updateHomeCartBadge(); });
 
   trackPixel('ViewContent', {
     content_type: 'product', content_ids: [String(PRODUCT.id)], content_name: PRODUCT.name,
