@@ -154,10 +154,12 @@ button{font-family:var(--font)}
 .size-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px;border-radius:10px;transition:box-shadow .2s}
 .size-grid.need-shake{box-shadow:0 0 0 2px var(--re);animation:szShake .35s ease}
 @keyframes szShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.s-btn{min-width:0;padding:8px 2px;border:1.5px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;text-align:center;transition:all .15s;line-height:1.25}
+.s-btn{position:relative;min-width:0;padding:8px 2px;border:1.5px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;text-align:center;transition:all .15s;line-height:1.25}
 .s-btn strong{display:block;font-size:13px;font-weight:800;color:var(--text)}
 .s-btn span{display:block;font-size:9.5px;font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-btn.sel{border-color:var(--pk);background:var(--pk-l)}
+.s-btn.hint{border-style:dashed;border-color:var(--pk);background:#FFF8FB}
+.s-hint-tag{position:absolute;top:-7px;right:2px;background:var(--pk);color:#fff;font-size:8px;font-weight:800;padding:1px 4px;border-radius:5px;line-height:1.2;letter-spacing:0}
+.s-btn.sel{border-style:solid;border-color:var(--pk);background:var(--pk-l)}
 .s-btn.sel strong,.s-btn.sel span{color:var(--pk-d)}
 .s-btn.sel span{font-weight:600}
 
@@ -360,10 +362,11 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .vs-lbl{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:8px}
 .vs-colors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .vs-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-.vs-sbtn{padding:8px 4px;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;text-align:center;line-height:1.25}
+.vs-sbtn{position:relative;padding:8px 4px;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;text-align:center;line-height:1.25}
 .vs-sbtn strong{display:block;font-size:13px;color:var(--text)}
 .vs-sbtn span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
-.vs-sbtn.sel{border-color:var(--pk);background:var(--pk-l)}
+.vs-sbtn.hint{border-style:dashed;border-color:var(--pk);background:#FFF8FB}
+.vs-sbtn.sel{border-style:solid;border-color:var(--pk);background:var(--pk-l)}
 .vs-sbtn.sel strong,.vs-sbtn.sel span{color:var(--pk-d)}
 .vs-size-hint{font-size:11.5px;color:var(--muted);background:var(--surface);border-radius:8px;padding:7px 10px;margin-bottom:14px}
 .vs-qty-row{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
@@ -404,6 +407,23 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
 .ok-zalo-btn{display:block;width:100%;padding:12px;border-radius:11px;background:var(--zl);color:#fff;font-size:13.5px;font-weight:800;text-align:center;margin-bottom:8px;border:none;cursor:pointer}
 .ok-upsell-btn{display:block;width:100%;padding:10px;border-radius:10px;background:var(--grad);color:#fff;font-size:13px;font-weight:800;text-align:center;border:none;cursor:pointer}
 .ok-back-link{display:block;width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:13px;font-weight:700;text-align:center}
+
+/* Unified Home Cart Banner, Mini Added Bar & Searchable Province Sheet */
+.home-cart-banner{background:linear-gradient(135deg,#FFF2F8 0%,#ECFDF3 100%);border:1.5px solid var(--pk-b);border-radius:12px;padding:11px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.home-cart-banner-txt{font-size:12.5px;color:var(--text);line-height:1.45}
+.home-cart-banner-txt strong{color:var(--pk-d)}
+.home-cart-banner-btn{display:block;width:100%;padding:10px 12px;border-radius:9px;background:var(--text);color:#fff;font-size:12.5px;font-weight:800;text-align:center}
+.home-added-bar{position:fixed;bottom:calc(70px + var(--safe-b));left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:520px;z-index:260;background:#18181B;color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 28px rgba(0,0,0,.25);font-size:12.5px;font-weight:600}
+.home-added-bar a{padding:7px 11px;border-radius:8px;background:var(--pk);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.city-picker-btn{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-family:var(--font);background:var(--surface);color:var(--text);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.city-picker-btn.placeholder{color:var(--muted)}
+.fg.err .city-picker-btn{border-color:var(--re);background:#FFF8F8}
+.prov-search{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);font-size:16px;font-family:var(--font);color:var(--text);outline:none;margin-bottom:10px}
+.prov-search:focus{border-color:var(--pk);background:#fff}
+.prov-list{display:flex;flex-direction:column;gap:4px}
+.prov-opt{width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:#fff;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--text)}
+.prov-opt.sel{background:var(--pk-l);border-color:var(--pk-b);color:var(--pk-d);font-weight:700}
+.prov-opt small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
 
 #toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%);background:rgba(24,24,27,.95);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:24px;z-index:900;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
@@ -574,6 +594,9 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
       <span class="order-head-cnt" id="items-count-lbl">1 sản phẩm</span>
     </div>
 
+    <!-- Banner giỏ hàng chung (CHỈ hiện khi vào từ ?from=home và giỏ chung có thêm SP khác) -->
+    <div class="home-cart-banner is-hidden" id="home-cart-banner"></div>
+
     <!-- Bộ chọn gói Combo 1 chạm (Bundle Selector - chọn trực tiếp từ SP trang đích) -->
     <div class="bundle-grid" id="bundle-grid"></div>
 
@@ -602,10 +625,14 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
       <div class="vip-pill" id="vip-pill">🌟 Khách hàng VIP — Giảm thêm 10%!</div>
     </div>
     <div class="fg" id="fg-city">
-      <label for="f-city">Tỉnh / Thành phố *</label>
-      <select id="f-city" onchange="clearFieldErr('fg-city')"></select>
+      <label>Tỉnh / Thành phố *</label>
+      <input type="hidden" id="f-city" value="">
+      <button type="button" class="city-picker-btn placeholder" id="f-city-btn" onclick="openLpProvinceSheet()">
+        <span id="f-city-lbl">-- Chọn tỉnh / thành phố --</span>
+        <span>▾</span>
+      </button>
       <div class="fg-err">Vui lòng chọn Tỉnh / Thành phố</div>
-      <div class="fg-hint-muted">💡 Tên tỉnh cũ được ghi trong ngoặc để bạn dễ tìm sau sáp nhập 34 tỉnh/thành.</div>
+      <div class="fg-hint-muted">💡 Gõ được cả tên tỉnh cũ (VD: Bình Dương, Long An, Nam Định...) để tìm nhanh.</div>
     </div>
     <div class="fg" id="fg-addr">
       <label for="f-addr">Địa chỉ nhận hàng *</label>
@@ -685,6 +712,26 @@ details.sz-acc summary{padding:11px 12px;font-size:13px;font-weight:700;backgrou
       <strong id="sb-buy-title">Mua ngay</strong>
       <span id="sb-buy-sub"></span>
     </button>
+  </div>
+</div>
+
+<!-- Shopee-style Mini Bar khi thêm vào giỏ chung (?from=home) -->
+<div class="home-added-bar is-hidden" id="home-added-bar">
+  <span id="home-added-txt">✓ Đã thêm vào giỏ chung</span>
+  <a href="/?open=cart">Xem giỏ &amp; Đặt →</a>
+</div>
+
+<!-- Searchable Province Bottom Sheet -->
+<div class="vs-bg" id="lp-prov-bg" style="z-index:520" onclick="if(event.target===this)closeLpProvinceSheet()">
+  <div class="vs-sheet" role="dialog" aria-modal="true" aria-label="Chọn Tỉnh / Thành phố">
+    <div class="modal-head">
+      <h3>📍 Chọn Tỉnh / Thành phố</h3>
+      <button type="button" class="modal-x" onclick="closeLpProvinceSheet()" aria-label="Đóng">×</button>
+    </div>
+    <div class="vs-body">
+      <input id="lp-prov-search" class="prov-search" type="search" placeholder="Gõ tên tỉnh mới hoặc cũ (VD: Bình Dương, Long An...)" oninput="renderLpProvinceList(this.value)">
+      <div class="prov-list" id="lp-prov-list"></div>
+    </div>
   </div>
 </div>
 
@@ -773,8 +820,22 @@ const TESTIMONIALS = {{TESTIMONIALS_JSON}};
 const SHOW_CHAT_BUTTONS = !!(SETTINGS.shop && SETTINGS.shop.showChatButtons);
 const FORM_DRAFT_KEY = 'mbs_lp_form_draft';
 const HOME_CART_KEY = 'mbs_home_cart_v1';
+const SIZE_HINT_KEY = 'mbs_user_size_hint';
 const _urlSp = new URLSearchParams(location.search);
 const IS_FROM_HOME = _urlSp.get('from') === 'home' && !_urlSp.get('fbclid') && !_urlSp.get('gclid') && !_urlSp.get('ttclid');
+let userSizeHint = null;
+let _homeBarTimer = null;
+
+function saveSizeHint(size, weight, height, fit){
+  userSizeHint = { size, weight, height, fit, ts: Date.now() };
+  try{ localStorage.setItem(SIZE_HINT_KEY, JSON.stringify(userSizeHint)); }catch(e){}
+}
+function loadSizeHint(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(SIZE_HINT_KEY) || 'null');
+    if(raw && raw.size && (!raw.ts || Date.now() - raw.ts < 30 * 86400000)) userSizeHint = raw;
+  }catch(e){}
+}
 
 function readHomeCart(){
   try{ const raw = localStorage.getItem(HOME_CART_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }catch(e){ return []; }
@@ -782,28 +843,119 @@ function readHomeCart(){
 function getHomeCartQty(){
   return readHomeCart().reduce((s, it)=> s + (Number(it.qty)||1), 0);
 }
+function renderHomeCartSyncBanner(){
+  const banner = document.getElementById('home-cart-banner');
+  if(!banner) return;
+  if(!IS_FROM_HOME){ banner.classList.add('is-hidden'); return; }
+  const hc = readHomeCart();
+  const others = hc.filter(x => String(x.id) !== String(PRODUCT.id));
+  const totalHomeQty = hc.reduce((s, it)=> s + (Number(it.qty)||1), 0);
+  if(others.length > 0){
+    const otherQty = others.reduce((s, it)=> s + (Number(it.qty)||1), 0);
+    const otherNames = others.slice(0, 2).map(x => x.name).join(', ');
+    const fsNote = totalHomeQty >= 2 ? ' (đã đủ FREESHIP!)' : ' — gộp thêm mẫu này để được FREESHIP!';
+    banner.innerHTML = `
+      <div class="home-cart-banner-txt">🛒 Giỏ chung của bạn đang có thêm <strong>${otherQty} sản phẩm khác</strong> (${esc(otherNames)})${fsNote}</div>
+      <a class="home-cart-banner-btn" href="/?open=cart">Thanh toán gộp giỏ chung (${totalHomeQty} SP) →</a>`;
+    banner.classList.remove('is-hidden');
+  } else {
+    banner.classList.add('is-hidden');
+  }
+}
+function showHomeAddedBar(){
+  if(!IS_FROM_HOME) return;
+  const bar = document.getElementById('home-added-bar');
+  const txt = document.getElementById('home-added-txt');
+  if(!bar || !txt) return;
+  const q = getHomeCartQty();
+  txt.textContent = q >= 2 ? `✓ Đã thêm vào giỏ chung (${q} SP · FREESHIP!)` : `✓ Đã thêm vào giỏ chung (${q} SP)`;
+  bar.classList.remove('is-hidden');
+  clearTimeout(_homeBarTimer);
+  _homeBarTimer = setTimeout(()=>bar.classList.add('is-hidden'), 5000);
+}
 function updateHomeCartBadge(){
   if(!IS_FROM_HOME) return;
+  const q = getHomeCartQty();
   const el = document.getElementById('lp-home-cart-cnt');
-  if(el) el.textContent = getHomeCartQty();
+  if(el) el.textContent = q;
+  renderHomeCartSyncBanner();
 }
 function syncItemToHomeCart(colorIdx, size, qtyToAdd){
   if(!IS_FROM_HOME || !size) return;
   const q = Math.max(1, Number(qtyToAdd) || 1);
   const colorName = getColorName(colorIdx);
-  const img = getColorThumb(colorIdx, 200);
+  const img = getColorThumb(colorIdx, 480);
   const hc = readHomeCart();
   const existing = hc.find(x => String(x.id) === String(PRODUCT.id) && x.size === size && (x.color||'') === colorName);
-  if(existing) existing.qty = Math.min(20, (Number(existing.qty)||1) + q);
-  else hc.push({ id: PRODUCT.id, name: PRODUCT.name, price: PRODUCT.price, size, color: colorName, img, qty: Math.min(20, q), url: location.pathname + '?from=home' });
+  if(existing){ existing.qty = Math.min(20, (Number(existing.qty)||1) + q); existing.selected = true; existing.img = img; }
+  else hc.push({ id: PRODUCT.id, name: PRODUCT.name, price: PRODUCT.price, size, color: colorName, img, qty: Math.min(20, q), url: location.pathname + '?from=home', selected: true });
   try{ localStorage.setItem(HOME_CART_KEY, JSON.stringify(hc)); }catch(e){}
   updateHomeCartBadge();
+  showHomeAddedBar();
 }
 function clearCurrentProductFromHomeCart(){
   if(!IS_FROM_HOME) return;
   const hc = readHomeCart().filter(x => String(x.id) !== String(PRODUCT.id));
   try{ localStorage.setItem(HOME_CART_KEY, JSON.stringify(hc)); }catch(e){}
   updateHomeCartBadge();
+}
+
+/* Searchable 34-Province Picker */
+function updateLpCityBtnUI(){
+  const val = document.getElementById('f-city').value;
+  const btn = document.getElementById('f-city-btn');
+  const lbl = document.getElementById('f-city-lbl');
+  if(!btn || !lbl) return;
+  if(val){
+    const found = PROVINCES.find(p => p.v === val);
+    lbl.textContent = found ? found.l : val;
+    btn.classList.remove('placeholder');
+  } else {
+    lbl.textContent = '-- Chọn tỉnh / thành phố --';
+    btn.classList.add('placeholder');
+  }
+}
+function openLpProvinceSheet(){
+  fireInitiateCheckout();
+  const inp = document.getElementById('lp-prov-search');
+  if(inp) inp.value = '';
+  renderLpProvinceList('');
+  document.getElementById('lp-prov-bg').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  setTimeout(()=>{ if(inp) inp.focus(); }, 60);
+}
+function closeLpProvinceSheet(){
+  document.getElementById('lp-prov-bg').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function renderLpProvinceList(query){
+  const cur = document.getElementById('f-city').value;
+  let q = slugify(query || '');
+  if(q === 'hcm' || q === 'tphcm' || q === 'sg' || q === 'sai-gon') q = 'ho-chi-minh';
+  if(q === 'hn') q = 'ha-noi';
+  if(q === 'vung-tau' || q === 'brvt') q = 'br-vt';
+  const filtered = q ? PROVINCES.filter(p => slugify(p.l).includes(q)) : PROVINCES;
+  const listEl = document.getElementById('lp-prov-list');
+  if(!filtered.length){
+    listEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px">Không tìm thấy tỉnh/thành phù hợp</div>';
+    return;
+  }
+  listEl.innerHTML = filtered.map(p => {
+    const parts = p.l.match(/^([^(]+)(?:\((.+)\))?$/);
+    const main = parts ? parts[1].trim() : p.l;
+    const sub = parts && parts[2] ? parts[2].trim() : '';
+    return `<button type="button" class="prov-opt${p.v===cur?' sel':''}" onclick="pickLpProvince('${esc(p.v)}')">
+      <span>${esc(main)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>
+      <span>${p.v===cur?'✓':''}</span>
+    </button>`;
+  }).join('');
+}
+function pickLpProvince(val){
+  document.getElementById('f-city').value = val;
+  clearFieldErr('fg-city');
+  updateLpCityBtnUI();
+  saveFormDraft();
+  closeLpProvinceSheet();
 }
 
 const SIZE_TABLE = {
@@ -1252,6 +1404,8 @@ function calcSizeFinder(){
   }
   const rec = sizes[idx];
   const info = SIZE_TABLE[rec];
+  saveSizeHint(rec, w, !Number.isNaN(h) && h > 0 ? h : '', sizeFitMode);
+  renderSizes();
   resEl.innerHTML = `
     <div class="sz-finder-res-txt">
       Gợi ý chuẩn cho <strong>${esc(w)}kg${!Number.isNaN(h)&&h>0?' · '+esc(h)+'cm':''}</strong>:
@@ -1352,9 +1506,11 @@ function pickColor(i){
 
 function renderSizes(){
   const sizes = PRODUCT.sizes || ['S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL'];
+  const hintSz = userSizeHint && userSizeHint.size ? userSizeHint.size : '';
   document.getElementById('size-grid').innerHTML = sizes.map(s=>{
     const wt = SIZE_TABLE[s] ? SIZE_TABLE[s].w : '';
-    return `<button type="button" class="s-btn${s===selSize?' sel':''}" onclick="pickSize('${esc(s)}')"><strong>${esc(s)}</strong><span>${esc(wt)}</span></button>`;
+    const isHint = s === hintSz && s !== selSize;
+    return `<button type="button" class="s-btn${s===selSize?' sel':(isHint?' hint':'')}" onclick="pickSize('${esc(s)}')">${s===hintSz?'<i class="s-hint-tag">Gợi ý</i>':''}<strong>${esc(s)}</strong><span>${esc(wt)}</span></button>`;
   }).join('');
   const lbl = document.getElementById('sel-size-name');
   const info = SIZE_TABLE[selSize];
@@ -1694,9 +1850,11 @@ function renderVariantSheet(){
     return `<button type="button" class="c-chip${i===vsState.colorIdx?' sel':''}" onclick="vsPickColor(${i})">${thumb}<span>${esc(c.name)}</span></button>`;
   }).join('');
 
+  const hintSz = userSizeHint && userSizeHint.size ? userSizeHint.size : '';
   document.getElementById('vs-sizes').innerHTML = sizes.map(s=>{
     const wt = SIZE_TABLE[s] ? SIZE_TABLE[s].w : '';
-    return `<button type="button" class="vs-sbtn${s===vsState.size?' sel':''}" onclick="vsPickSize('${esc(s)}')"><strong>${esc(s)}</strong><span>${esc(wt)}</span></button>`;
+    const isHint = s === hintSz && s !== vsState.size;
+    return `<button type="button" class="vs-sbtn${s===vsState.size?' sel':(isHint?' hint':'')}" onclick="vsPickSize('${esc(s)}')">${s===hintSz?'<i class="s-hint-tag">Gợi ý</i>':''}<strong>${esc(s)}</strong><span>${esc(wt)}</span></button>`;
   }).join('');
 
   const info = SIZE_TABLE[vsState.size];
@@ -1837,8 +1995,8 @@ function normPhone(p){
   return p;
 }
 async function sha256Hex(str){
-  if(!window.crypto || !crypto.subtle) return '';
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  if(!window.crypto || !window.crypto.subtle) return '';
+  const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 async function checkVip(){
@@ -1937,7 +2095,7 @@ function updateSummary(){
   rows.push(`<div class="sum-row tot"><span>Tổng thanh toán</span><span>${fmtVnd(c.total)}</span></div>`);
   document.getElementById('sum-box').innerHTML = rows.join('');
 
-  document.getElementById('sb-badge').textContent = c.totalQty;
+  document.getElementById('sb-badge').textContent = (IS_FROM_HOME && getHomeCartQty() > 0) ? getHomeCartQty() : c.totalQty;
   document.getElementById('sb-buy-title').textContent = stickyInOrderMode
     ? (payMethod === 'bank' ? 'Quét mã VietQR' : 'Xác nhận đặt hàng')
     : 'Mua ngay';
@@ -2050,7 +2208,7 @@ async function submitOrder(){
 
   if(!name){ showFieldErr('fg-name','f-name','Vui lòng nhập họ tên'); return; }
   if(!/^0[35789]\d{8}$/.test(phone)){ showFieldErr('fg-phone','f-phone','Số điện thoại chưa đúng (10 số)'); return; }
-  if(!city){ showFieldErr('fg-city','f-city','Vui lòng chọn Tỉnh/Thành phố'); return; }
+  if(!city){ showFieldErr('fg-city','f-city-btn','Vui lòng chọn Tỉnh/Thành phố'); openLpProvinceSheet(); return; }
   if(!addr){ showFieldErr('fg-addr','f-addr','Vui lòng nhập địa chỉ nhận hàng'); return; }
 
   saveFormDraft();
@@ -2261,8 +2419,7 @@ function init(){
   document.getElementById('p-sold').textContent = 'Đã bán ' + (PRODUCT.sold || 0).toLocaleString('vi-VN');
   document.getElementById('p-desc').textContent = PRODUCT.desc || 'Thiết kế riêng cho nàng bigsize tới 120kg, form chuẩn che khuyết điểm, chất vải mềm đẹp thoải mái cả ngày.';
 
-  document.getElementById('f-city').innerHTML = '<option value="">-- Chọn tỉnh / thành phố --</option>' +
-    PROVINCES.map(p=>`<option value="${esc(p.v)}">${esc(p.l)}</option>`).join('');
+  updateLpCityBtnUI();
 
   document.getElementById('sz-tbl-body').innerHTML = Object.keys(SIZE_TABLE).map(s=>{
     const r = SIZE_TABLE[s];
@@ -2272,7 +2429,7 @@ function init(){
   document.getElementById('submit-trust').innerHTML =
     `📦 Dự kiến nhận hàng <strong>${esc(getDeliveryWindow())}</strong> · ✅ Kiểm hàng trước khi trả · 🔄 Đổi size miễn phí 7 ngày`;
 
-  ['f-name','f-phone','f-city','f-addr','f-note'].forEach(id=>{
+  ['f-name','f-phone','f-addr','f-note'].forEach(id=>{
     const el = document.getElementById(id);
     if(!el) return;
     if(id !== 'f-note') el.addEventListener('focus', fireInitiateCheckout, { once: true });
@@ -2282,6 +2439,14 @@ function init(){
 
   document.getElementById('top-qty-minus').disabled = true;
   loadFormDraft();
+  updateLpCityBtnUI();
+  loadSizeHint();
+  if(userSizeHint){
+    if(userSizeHint.weight) document.getElementById('sf-weight').value = userSizeHint.weight;
+    if(userSizeHint.height) document.getElementById('sf-height').value = userSizeHint.height;
+    if(userSizeHint.fit) setSizeFit(userSizeHint.fit);
+    else calcSizeFinder();
+  }
   renderVoucherChips();
   renderColors();
   renderSizes();
@@ -2289,6 +2454,7 @@ function init(){
   renderReviews();
   renderMumTestimonials();
   renderAllOrderUI();
+  if(IS_FROM_HOME) updateHomeCartBadge();
   updateStickyMode();
   window.addEventListener('scroll', updateStickyMode, { passive: true });
   window.addEventListener('pageshow', () => { resetSubmitButtons(); updateHomeCartBadge(); });
