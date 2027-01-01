@@ -1150,7 +1150,7 @@ function normalizeProducts(list){
       if(used.has(slug)) slug = base + '-' + String(p.id).slice(-4);
       used.add(slug);
       p._slug = slug;
-      p._url = '/p/' + slug + '/';
+      p._url = '/p/' + slug + '/?from=home';
     }
     return p;
   });
@@ -1306,8 +1306,7 @@ function switchCardColor(prodId, colorIdx, btn){
   if(img && newSrc) img.src = newSrc;
 
   const col = (p.colors || [])[colorIdx];
-  const colorParam = col && col.name ? '?color=' + encodeURIComponent(slugify(col.name)) : '';
-  const targetUrl = p._url + colorParam;
+  const targetUrl = '/p/' + p._slug + '/?' + (col && col.name ? 'color=' + encodeURIComponent(slugify(col.name)) + '&' : '') + 'from=home';
   card.querySelectorAll('a[data-prod-link="1"]').forEach(a => { a.href = targetUrl; });
   card.querySelectorAll('.p-sw').forEach((s, i) => s.classList.toggle('active', i === colorIdx));
 }
@@ -1991,12 +1990,19 @@ async function init(){
   renderGrid();
   renderFeedback();
 
-  // Hỗ trợ query ?q=... từ SearchAction SEO
-  const qParam = new URLSearchParams(location.search).get('q');
+  // Cập nhật lại badge giỏ hàng nếu khách quay lại từ LP bằng nút Back
+  window.addEventListener('pageshow', () => { loadCart(); });
+
+  // Hỗ trợ query ?q=... từ SearchAction SEO và ?open=cart từ LP
+  const urlSp = new URLSearchParams(location.search);
+  const qParam = urlSp.get('q');
   if(qParam){
     document.getElementById('search-drawer').classList.add('open');
     document.getElementById('search-input').value = qParam;
     onSearchInput();
+  }
+  if(urlSp.get('open') === 'cart'){
+    openCart();
   }
 }
 
