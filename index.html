@@ -405,13 +405,19 @@ img{display:block;max-width:100%}
 .cart-upsell-head{font-size:12px;font-weight:800;color:var(--pk-d);margin-bottom:8px}
 .cart-upsell-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .cart-upsell-row::-webkit-scrollbar{display:none}
-.cu-card{flex:0 0 132px;border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.cu-card{flex:0 0 146px;border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
 .cu-card img{width:100%;height:110px;object-fit:cover;background:var(--surface)}
 .cu-body{padding:7px;display:flex;flex-direction:column;gap:4px;flex:1}
 .cu-name{font-size:11px;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;min-height:28px}
 .cu-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto}
-.cu-price{font-size:12px;font-weight:800;color:var(--pk-d)}
-.cu-add{border:none;background:var(--pk-l);color:var(--pk-d);font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;cursor:pointer}
+.cu-price{font-size:12px;font-weight:800;color:var(--pk-d);white-space:nowrap}
+.cu-add{border:none;background:var(--pk-l);color:var(--pk-d);font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.qa-foot-btns{display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+.ck-merge-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFF6FA;border:1px solid var(--pk-b);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:12px;color:var(--ink)}
+.ck-merge-bar.merged{background:var(--gr-l);border-color:#BBF7D0;color:var(--gr)}
+.ck-merge-btn{border:none;background:var(--pk);color:#fff;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ck-merge-btn.undo{background:#fff;color:var(--ink2);border:1px solid var(--border)}
+.note-toggle{background:none;border:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;padding:2px 0 10px;display:inline-block;text-decoration:underline}
 
 /* Shopee-style sticky cart & checkout footers */
 .sh-bar-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -874,8 +880,8 @@ img{display:block;max-width:100%}
       <button type="button" class="sh-x" onclick="closeQuickAdd()" aria-label="Đóng">×</button>
     </div>
     <div class="sh-body" id="qa-body"></div>
-    <div class="sh-foot">
-      <button type="button" class="btn-primary" style="width:100%" id="qa-confirm-btn" onclick="confirmQuickAdd()">Thêm vào giỏ hàng</button>
+    <div class="sh-foot" id="qa-foot">
+      <button type="button" class="btn-primary" style="width:100%" id="qa-confirm-btn" onclick="confirmQuickAdd(false)">Thêm vào giỏ hàng</button>
     </div>
   </div>
 </div>
@@ -929,12 +935,14 @@ img{display:block;max-width:100%}
           <label for="ck-addr">Địa chỉ nhận hàng *</label>
           <input id="ck-addr" placeholder="Số nhà, tên đường, phường/xã" autocomplete="street-address" oninput="saveDraft()">
         </div>
-        <div class="fg">
-          <label for="ck-note">Ghi chú (không bắt buộc)</label>
+        <button type="button" class="note-toggle" id="ck-note-toggle" onclick="toggleCkNote(true)">+ Thêm ghi chú giao hàng (không bắt buộc)</button>
+        <div class="fg is-hidden" id="ck-note-wrap">
+          <label for="ck-note">Ghi chú</label>
           <input id="ck-note" placeholder="Giao giờ hành chính, gọi trước khi giao..." oninput="saveDraft()">
         </div>
       </div>
 
+      <div class="ck-merge-bar is-hidden" id="ck-merge-bar"></div>
       <div class="ck-items-box" id="ck-items-recap"></div>
 
       <div style="font-size:12.5px;font-weight:800;margin:12px 0 8px">Phương thức thanh toán</div>
@@ -1141,6 +1149,9 @@ let curQuery = '';
 let curColTab = 'all';
 let homeFit = 'normal';
 let qaState = { prod:null, colorIdx:0, size:'', qty:1, editCartIdx:null, reopenCart:false };
+let ckMode = 'cart';
+let buyNowItem = null;
+let ckMergedCart = false;
 let ckPay = 'cod';
 let appliedVoucher = null;
 let isVip = false;
@@ -1642,8 +1653,13 @@ function renderQuickAdd(){
   const sizes = p.sizes || Object.keys(SIZE_TABLE);
   const hintSz = userSizeHint && userSizeHint.size ? userSizeHint.size : '';
   const isEdit = qaState.editCartIdx !== null;
-  document.getElementById('qa-title').textContent = isEdit ? 'Đổi phân loại trong giỏ' : 'Thêm nhanh vào giỏ';
-  document.getElementById('qa-confirm-btn').textContent = isEdit ? 'Lưu thay đổi' : 'Thêm vào giỏ hàng';
+  document.getElementById('qa-title').textContent = isEdit ? 'Đổi phân loại trong giỏ' : 'Chọn màu & size';
+  document.getElementById('qa-foot').innerHTML = isEdit
+    ? `<button type="button" class="btn-primary" style="width:100%" id="qa-confirm-btn" onclick="confirmQuickAdd(false)">Lưu thay đổi</button>`
+    : `<div class="qa-foot-btns">
+        <button type="button" class="btn-secondary" style="width:100%" onclick="confirmQuickAdd(false)">+ Thêm vào giỏ</button>
+        <button type="button" class="btn-primary" style="width:100%" id="qa-confirm-btn" onclick="confirmQuickAdd(true)">Mua ngay</button>
+      </div>`;
   document.getElementById('qa-body').innerHTML = `
     <div class="qa-top">
       <img src="${esc(getProdThumb(p, qaState.colorIdx, 480))}" alt="${esc(p.name)}">
@@ -1669,9 +1685,9 @@ function renderQuickAdd(){
 function qaPickColor(i){ qaState.colorIdx = i; renderQuickAdd(); }
 function qaPickSize(s){ qaState.size = s; renderQuickAdd(); }
 function qaChgQty(d){ qaState.qty = Math.max(1, Math.min(20, qaState.qty + d)); renderQuickAdd(); }
-function confirmQuickAdd(){
+function confirmQuickAdd(isBuyNow){
   if(!qaState.prod) return;
-  if(!qaState.size){ toast('Vui lòng chọn size trước khi thêm vào giỏ!'); return; }
+  if(!qaState.size){ toast('Vui lòng chọn size trước nhé!'); return; }
   const p = qaState.prod;
   const c = (p.colors || [])[qaState.colorIdx];
   const colorName = (c && c.name) || '';
@@ -1692,6 +1708,13 @@ function confirmQuickAdd(){
     closeQuickAdd();
     renderCartDrawer();
     toast('✓ Đã cập nhật phân loại trong giỏ!');
+    return;
+  }
+
+  if(isBuyNow){
+    buyNowItem = { id:p.id, name:p.name, price:p.price, size:qaState.size, color:colorName, img, qty:qaState.qty, url:p._url, selected:true };
+    closeQuickAdd();
+    openCheckout('buynow');
     return;
   }
 
@@ -1736,6 +1759,16 @@ function syncCartBadge(){
 function getSelectedCartItems(){
   return cart.filter(it => it.selected !== false);
 }
+function getCkOtherCartItems(){
+  if(!buyNowItem) return [];
+  return cart.filter(x => !(String(x.id) === String(buyNowItem.id) && x.size === buyNowItem.size && (x.color||'') === (buyNowItem.color||'')));
+}
+function getCheckoutItems(){
+  if(ckMode === 'buynow' && buyNowItem){
+    return ckMergedCart ? [buyNowItem, ...getCkOtherCartItems()] : [buyNowItem];
+  }
+  return getSelectedCartItems();
+}
 function getPricingCfg(){
   const si = settings.shopInfo || {};
   return {
@@ -1743,10 +1776,9 @@ function getPricingCfg(){
     prepayK: Math.round(numCfg(si.prepayDiscount, 30000) / 1000)
   };
 }
-function calcCart(overridePay){
+function calcItems(sel, overridePay){
   const cfg = getPricingCfg();
   const pm = overridePay || ckPay;
-  const sel = getSelectedCartItems();
   const totalQty = sel.reduce((s, it)=> s + it.qty, 0);
   const sub = sel.reduce((s, it)=> s + it.price * it.qty, 0);
   const ship = (totalQty === 0 || totalQty >= 2) ? 0 : cfg.shipFeeK;
@@ -1760,6 +1792,8 @@ function calcCart(overridePay){
   const saved = (totalQty >= 2 ? cfg.shipFeeK : 0) + prepayDisc + vipDisc + voucherDisc;
   return { totalQty, sub, ship, prepayDisc, vipDisc, voucherDisc, total, saved };
 }
+function calcCart(overridePay){ return calcItems(getSelectedCartItems(), overridePay); }
+function calcCk(overridePay){ return calcItems(getCheckoutItems(), overridePay); }
 
 function openCart(){
   renderCartDrawer();
@@ -1969,18 +2003,40 @@ function toggleAddrEdit(showFields){
 }
 
 /* Checkout Flow chuẩn Shopee / TikTok Shop */
-function openCheckout(){
-  const sel = getSelectedCartItems();
+function toggleCkNote(show){
+  const wrap = document.getElementById('ck-note-wrap');
+  const btn = document.getElementById('ck-note-toggle');
+  if(!wrap || !btn) return;
+  wrap.classList.toggle('is-hidden', !show);
+  btn.classList.toggle('is-hidden', !!show);
+}
+function toggleCkMerge(merge){
+  ckMergedCart = !!merge;
+  pendingBank = null;
+  updateCkUI();
+}
+function chgBuyNowQty(d){
+  if(!buyNowItem) return;
+  buyNowItem.qty = Math.max(1, Math.min(20, (buyNowItem.qty||1) + d));
+  pendingBank = null;
+  updateCkUI();
+}
+function openCheckout(mode){
+  ckMode = mode === 'buynow' ? 'buynow' : 'cart';
+  ckMergedCart = false;
+  pendingBank = null;
+  const sel = getCheckoutItems();
   if(!sel.length){ toast('Vui lòng chọn ít nhất 1 sản phẩm để thanh toán!'); return; }
   closeCart();
   loadDraft();
+  toggleCkNote(!!(document.getElementById('ck-note').value || '').trim());
   updateCityBtnUI();
   toggleAddrEdit(false);
   document.getElementById('ck-voucher-sec').classList.toggle('is-hidden', !Array.isArray(vouchers) || vouchers.length === 0);
   updateCkUI();
   document.getElementById('ck-overlay').classList.add('show');
   document.body.style.overflow = 'hidden';
-  const c = calcCart();
+  const c = calcCk();
   trackPixel('InitiateCheckout', {
     content_type:'product', content_ids: sel.map(x=>String(x.id)),
     contents: sel.map(x=>({id:String(x.id), quantity:x.qty})),
@@ -2027,20 +2083,41 @@ function applyCkVoucher(){
   if(!code){ appliedVoucher = null; msg.textContent = ''; updateCkUI(); return; }
   const v = vouchers.find(x => String(x.code||'').toUpperCase() === code);
   if(!v){ appliedVoucher = null; msg.style.color = 'var(--re)'; msg.textContent = 'Mã giảm giá không hợp lệ'; updateCkUI(); return; }
-  const sub = getSelectedCartItems().reduce((s, it)=> s + it.price * it.qty, 0);
+  const sub = getCheckoutItems().reduce((s, it)=> s + it.price * it.qty, 0);
   if(v.minOrder && sub < v.minOrder){ appliedVoucher = null; msg.style.color = 'var(--re)'; msg.textContent = 'Cần đơn tối thiểu ' + fmtVnd(v.minOrder); updateCkUI(); return; }
   appliedVoucher = v;
   msg.style.color = 'var(--gr)'; msg.textContent = 'Đã áp dụng: ' + (v.desc || v.code);
   updateCkUI();
 }
 function updateCkUI(){
-  const sel = getSelectedCartItems();
-  const c = calcCart();
-  const cCod = calcCart('cod');
-  const cBank = calcCart('bank');
+  const sel = getCheckoutItems();
+  const c = calcCk();
+  const cCod = calcCk('cod');
+  const cBank = calcCk('bank');
   const cfg = getPricingCfg();
 
+  // Dải 1 dòng gọn gộp giỏ chung khi đang Mua ngay 1 sản phẩm lẻ
+  const mergeBar = document.getElementById('ck-merge-bar');
+  if(mergeBar){
+    const others = ckMode === 'buynow' ? getCkOtherCartItems() : [];
+    if(ckMode === 'buynow' && others.length > 0){
+      const otherQty = others.reduce((s, x)=> s + (x.qty||1), 0);
+      if(!ckMergedCart){
+        const unlockFs = buyNowItem && buyNowItem.qty === 1 && cfg.shipFeeK > 0;
+        mergeBar.className = 'ck-merge-bar';
+        mergeBar.innerHTML = `<span>🛒 Giỏ đang có thêm <strong>${otherQty} SP khác</strong></span><button type="button" class="ck-merge-btn" onclick="toggleCkMerge(true)">${unlockFs ? 'Gộp để FREESHIP' : 'Gộp (+' + otherQty + ' SP)'}</button>`;
+      } else {
+        mergeBar.className = 'ck-merge-bar merged';
+        mergeBar.innerHTML = `<span>✓ Đang đặt gộp cùng giỏ hàng (${c.totalQty} SP)</span><button type="button" class="ck-merge-btn undo" onclick="toggleCkMerge(false)">Chỉ mua 1 món này</button>`;
+      }
+    } else {
+      mergeBar.className = 'ck-merge-bar is-hidden';
+      mergeBar.innerHTML = '';
+    }
+  }
+
   // Tóm tắt sản phẩm ngay trong Checkout (chuẩn Shopee)
+  const canStepSingle = ckMode === 'buynow' && !ckMergedCart && sel.length === 1;
   document.getElementById('ck-items-recap').innerHTML = `
     <div class="ck-items-head"><span>Sản phẩm đặt mua (${c.totalQty} sp)</span><span style="color:var(--pk-d)">${fmtVnd(c.sub)}</span></div>
     ${sel.map(it=>`
@@ -2048,9 +2125,11 @@ function updateCkUI(){
         <img src="${esc(it.img)}" alt="${esc(it.name)}">
         <div class="ck-item-mini-info">
           <div class="ck-item-mini-name">${esc(it.name)}</div>
-          <div class="ck-item-mini-meta">${it.color ? 'Màu ' + esc(it.color) + ' · ' : ''}Size ${esc(it.size)} · SL: x${it.qty}</div>
+          <div class="ck-item-mini-meta">${it.color ? 'Màu ' + esc(it.color) + ' · ' : ''}Size ${esc(it.size)}${canStepSingle ? '' : ' · SL: x' + it.qty}</div>
         </div>
-        <strong style="font-size:12.5px;color:var(--ink);white-space:nowrap">${fmtVnd(it.price * it.qty)}</strong>
+        ${canStepSingle
+          ? `<div class="qty-box"><button type="button" onclick="chgBuyNowQty(-1)">−</button><span>${it.qty}</span><button type="button" onclick="chgBuyNowQty(1)">+</button></div>`
+          : `<strong style="font-size:12.5px;color:var(--ink);white-space:nowrap">${fmtVnd(it.price * it.qty)}</strong>`}
       </div>`).join('')}
     <div class="ck-ship-pill">
       <span>Giao tiêu chuẩn · Dự kiến <strong>${esc(getDeliveryWindow())}</strong></span>
@@ -2074,7 +2153,10 @@ function updateCkUI(){
   document.getElementById('ck-sum-box').innerHTML = rows.join('');
 
   document.getElementById('ck-foot-total').textContent = fmtVnd(c.total);
-  document.getElementById('ck-foot-save').textContent = c.saved > 0 ? `Tiết kiệm ${fmtVnd(c.saved)}` : '';
+  const onlyFsSave = c.prepayDisc === 0 && c.vipDisc === 0 && c.voucherDisc === 0 && c.totalQty >= 2 && cfg.shipFeeK > 0;
+  document.getElementById('ck-foot-save').textContent = onlyFsSave
+    ? `Đã Freeship (-${fmtVnd(cfg.shipFeeK)})`
+    : (c.saved > 0 ? `Tiết kiệm ${fmtVnd(c.saved)}` : '');
   if(!isSubmitting){
     document.getElementById('ck-submit-btn').textContent = ckPay === 'bank' ? 'QUÉT MÃ VIETQR' : 'ĐẶT HÀNG';
   }
@@ -2111,7 +2193,7 @@ function buildPayload(code, c, payLabel, payStatus){
   const city = document.getElementById('ck-city').value;
   const addr = document.getElementById('ck-addr').value.trim();
   const note = document.getElementById('ck-note').value.trim();
-  const items = getSelectedCartItems().map(i => `${i.name} (Size ${i.size}${i.color ? ', Màu ' + i.color : ''}) x${i.qty}`).join(' | ');
+  const items = getCheckoutItems().map(i => `${i.name} (Size ${i.size}${i.color ? ', Màu ' + i.color : ''}) x${i.qty}`).join(' | ');
   return {
     id: code,
     time: new Date().toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'}),
@@ -2137,8 +2219,19 @@ async function postToSheet(payload){
   }catch(e){ return false; }
 }
 
+function finalizeOrderCart(mode, merged){
+  if(mode === 'buynow'){
+    if(merged){ cart = []; saveCart(); }
+    buyNowItem = null;
+    ckMergedCart = false;
+  } else {
+    cart = cart.filter(it => it.selected === false);
+    saveCart();
+  }
+}
+
 async function submitCheckout(){
-  const sel = getSelectedCartItems();
+  const sel = getCheckoutItems();
   if(isSubmitting || !sel.length) return;
   const name = document.getElementById('ck-name').value.trim();
   const phone = normPhone(document.getElementById('ck-phone').value);
@@ -2150,7 +2243,7 @@ async function submitCheckout(){
   if(!addr){ toggleAddrEdit(true); toast('Vui lòng nhập địa chỉ nhận hàng'); document.getElementById('ck-addr').focus(); return; }
 
   saveDraft();
-  const c = calcCart();
+  const c = calcCk();
   const btn = document.getElementById('ck-submit-btn');
 
   if(ckPay === 'bank'){
@@ -2160,7 +2253,7 @@ async function submitCheckout(){
     const ok = await postToSheet(payload);
     isSubmitting = false; btn.disabled = false; updateCkUI();
     if(!ok){ toast('Kết nối mạng gián đoạn, vui lòng bấm thử lại!'); return; }
-    pendingBank = { code, c, payload, total: c.total, selIds: sel.map(x => `${x.id}|${x.size}|${x.color||''}`) };
+    pendingBank = { code, c, payload, total: c.total, mode: ckMode, merged: ckMergedCart, items: sel };
     openQr(code, c.total * 1000);
     return;
   }
@@ -2177,9 +2270,7 @@ async function submitCheckout(){
     num_items: c.totalQty, value: c.total * 1000, currency: 'VND'
   }, { eventID: code });
   closeCheckout();
-  // Chỉ xóa những món đã được tick thanh toán (giữ lại món khách bỏ tick, chuẩn Shopee!)
-  cart = cart.filter(it => it.selected === false);
-  saveCart();
+  finalizeOrderCart(ckMode, ckMergedCart);
   openOk(payload, c);
 }
 
@@ -2204,17 +2295,15 @@ async function confirmCkBank(){
   const ok = await postToSheet(payload);
   isSubmitting = false; btn.disabled = false; btn.textContent = 'TÔI ĐÃ CHUYỂN KHOẢN';
   if(!ok){ toast('Mạng gián đoạn, bạn thử bấm lại nhé!'); return; }
-  const { code, c } = pendingBank;
-  const sel = getSelectedCartItems();
+  const { code, c, mode, merged, items } = pendingBank;
   pendingBank = null;
   trackPixel('Purchase', {
-    content_type:'product', content_ids: sel.map(x=>String(x.id)),
-    contents: sel.map(x=>({id:String(x.id), quantity:x.qty})),
+    content_type:'product', content_ids: items.map(x=>String(x.id)),
+    contents: items.map(x=>({id:String(x.id), quantity:x.qty})),
     num_items: c.totalQty, value: c.total * 1000, currency: 'VND'
   }, { eventID: code });
   closeQr(); closeCheckout();
-  cart = cart.filter(it => it.selected === false);
-  saveCart();
+  finalizeOrderCart(mode, merged);
   openOk(payload, c);
 }
 
